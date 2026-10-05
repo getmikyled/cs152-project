@@ -1,0 +1,20 @@
+# Core
+python-dotenv
+pandas
+pydantic
+
+# PDF Processing
+pymupdf
+pdfplumber
+
+# RAG and LLM
+langchain
+langchain-openai
+chromadb
+
+# API
+fastapi
+uvicorn
+
+# Notebooks
+jupyter
