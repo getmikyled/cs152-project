@@ -1,0 +1,66 @@
+[
+  {
+    "claim_id": "UNKNOWN_CLAIM",
+    "chunk_id": "UNKNOWN_CLAIM_chunk_001",
+    "chunk_index": 1,
+    "source_file": "UNKNOWN_CLAIM.txt",
+    "text": "CLAIM ID: UNKNOWN_CLAIM\n\n================================================================================\nDOCUMENT: 02_intro_to_database\n================================================================================\n1 ---\nCS 157A\nIntroduction to Database\nManagement Systems\nLecturer: Tahereh Arabghalizi, PhD (She, Her)\nDepartment of Computer Science\n1\n\n2 ---\nIntroduction to Databases\n\n3 ---\nThe Growing Role of Database Systems\n\u25a0In the past, databases were mainly associated with traditional\nbusiness records, such as employee, customer, and banking\ndata.\n\u25a0Today, relational databases and other database technologies\nsupport many important applications, including:\n\u25a1Web applications and online shopping\n\u25a1Product searches on Amazon and eBay\n\u25a1Web search engines such as Google\n\u25a1Data mining and analytics\n\u25a1Scientific and medical databases\n\u25a1Social media platforms\n\u25a1And much more\n\n4 ---\nDBMS\n\u25a0A Database Management System (DBMS) is a\nsoftware package designed to store, manage and\nretrieve data effici",
+    "text_length": 1000
+  },
+  {
+    "claim_id": "UNKNOWN_CLAIM",
+    "chunk_id": "UNKNOWN_CLAIM_chunk_002",
+    "chunk_index": 2,
+    "source_file": "UNKNOWN_CLAIM.txt",
+    "text": "dia platforms\n\u25a1And much more\n\n4 ---\nDBMS\n\u25a0A Database Management System (DBMS) is a\nsoftware package designed to store, manage and\nretrieve data efficiently.\n\u25a0A DBMS not only stores data but also ensures data\nintegrity, security, and efficient access.\n\n5 ---\nDBMS Advantages\n\nData independence and efficient access:\n\u2022 Applications are insulated from how data is structured and stored.\n\nData integrity and security:\n\u2022\nEnsuring that the data is accurate and accessible only to authorized\nusers.\n\nConcurrent access, high availability:\n\u2022 Multiple users can access the data simultaneously without issues.\n\nTransaction management, Recovery from crash:\n\u2022 Ensures data integrity even in cases of system failures.\nThink of a DBMS like a librarian, managing\na vast library efficiently, ensuring every\nbook (data) is organized, secure, and easily\naccessible.\n\n6 ---\nDatabase Evolution\nHierarchical\n1960's\n1970's\n1980's\n1990's\n2000's\nnow\nRelational\nObject Bases\nKnowledge Bases\nNetwork\nXQuery\nSPARQL\nNoSQL, Graph",
+    "text_length": 999
+  },
+  {
+    "claim_id": "UNKNOWN_CLAIM",
+    "chunk_id": "UNKNOWN_CLAIM_chunk_003",
+    "chunk_index": 3,
+    "source_file": "UNKNOWN_CLAIM.txt",
+    "text": "---\nDatabase Evolution\nHierarchical\n1960's\n1970's\n1980's\n1990's\n2000's\nnow\nRelational\nObject Bases\nKnowledge Bases\nNetwork\nXQuery\nSPARQL\nNoSQL, Graph Databases, Distributed SQL, etc.\nprimarily for military and government applications.\nsimplifying data management with tables\nhandle and store data as objects\nstores knowledge in a way that it can be easily\naccessed and manipulated by AI algorithms.\nfor querying and manipulating XML data\nquerying and manipulating data stored in graphs of\nconnected entities used in semantic web applications\nto handle big data and complex, unstructured data\n\n7 ---\nWhat is a RDBMS System?\n\u25a0Manages very large amounts of data\n\u25a0Supports efficient access to very large amounts of data\n\u25a0Supports concurrent access to very large amounts of data\n\u25a0Supports secure access to very large amount of data\n\u25a0Maintains the integrity and reliability of the database\nA Relational Database Management System (RDBMS) is a type\nof DBMS that stores data in a structured format using rows",
+    "text_length": 1000
+  },
+  {
+    "claim_id": "UNKNOWN_CLAIM",
+    "chunk_id": "UNKNOWN_CLAIM_chunk_004",
+    "chunk_index": 4,
+    "source_file": "UNKNOWN_CLAIM.txt",
+    "text": "y and reliability of the database\nA Relational Database Management System (RDBMS) is a type\nof DBMS that stores data in a structured format using rows\nand columns, much like a spreadsheet.\nThis tabular format:\n\n8 ---\nHigh-level Overview of RDBMS (1)\n\u25a0Data Definition Language (DDL): used to define the database\nschema, such as creating tables and indexes.\n\u25a0Data Manipulation Language (DML): used to manipulate existing\ntables (Insert, Update, Delete)\n\u25a0Query Processing: user typically interact with RDBMS through\neither a query or a DML statements to manipulate the existing\ncontent of the database. The query processor translates SQL\nqueries into executable actions.\n\n9 ---\nHigh-level Overview of RDBMS (2)\nA query processor consists of two main components:\n1- SQL Compiler: translates SQL statement into internal representation\ncalled a \"query plan.\" The query plan is a sequence of actions that will be\nexecuted by the execution engine.\n2- Execution engine: executes the sequence of operations in",
+    "text_length": 999
+  },
+  {
+    "claim_id": "UNKNOWN_CLAIM",
+    "chunk_id": "UNKNOWN_CLAIM_chunk_005",
+    "chunk_index": 5,
+    "source_file": "UNKNOWN_CLAIM.txt",
+    "text": ".\" The query plan is a sequence of actions that will be\nexecuted by the execution engine.\n2- Execution engine: executes the sequence of operations in the query plan.\n\n10 ---\nSQL Processing in RDBMS\n\n11 ---\nHigh-level Overview of RDBMS (3)\nTransaction Processing: A transaction is a group of database\noperations treated as one task.\nFor example, transferring money from one bank account to another\ninvolves:\n\u25a1 Subtracting money from one account\n\u25a1 Adding money to the other account\nThe database ensures that the entire transaction is completed\ncorrectly-or none of it is completed. This helps keep the data\naccurate and reliable.\n\n12 ---\nHigh-level Overview of RDBMS (4)\n\u25aaStorage and Buffer Management: The RDBMS stores data\npermanently on secondary storage, such as a disk. When the data\nis needed, it is temporarily loaded into an area of main memory\ncalled the buffer cache for faster access.\n\u25aa Storage manager: The storage manager organizes data on disk\nand manages the movement of data between the",
+    "text_length": 1000
+  },
+  {
+    "claim_id": "UNKNOWN_CLAIM",
+    "chunk_id": "UNKNOWN_CLAIM_chunk_006",
+    "chunk_index": 6,
+    "source_file": "UNKNOWN_CLAIM.txt",
+    "text": "called the buffer cache for faster access.\n\u25aa Storage manager: The storage manager organizes data on disk\nand manages the movement of data between the disk and main\nmemory.\n\n13 ---\n\n14 ---\nLevels of Abstraction\n\u25a0External Level - Multiple User Views:\nDifferent users can see different parts of the same\ndatabase, depending on their needs.\n\u25a0Conceptual Level - One Logical Schema:\nDescribes the types of information stored in the\ndatabase and the connections among them.\n\u25a0Physical Level - One Physical Schema:\nDescribes how and where the data is actually stored.\nView 1\nView 2\nView 3\nConceptual schema\nPhysical schema\nIntuitive example: designing a house\n\n15 ---\nData Independence\nApplications are protected from changes in how the\ndatabase is designed or physically stored:\n\u25a0Logical data independence: Applications can continue to\nwork even when the database's logical design changes-\nfor example, when a new attribute is added.\n\u25a0Physical data independence: Applications can continue to work\neven when",
+    "text_length": 998
+  },
+  {
+    "claim_id": "UNKNOWN_CLAIM",
+    "chunk_id": "UNKNOWN_CLAIM_chunk_007",
+    "chunk_index": 7,
+    "source_file": "UNKNOWN_CLAIM.txt",
+    "text": "tabase's logical design changes-\nfor example, when a new attribute is added.\n\u25a0Physical data independence: Applications can continue to work\neven when the way data is stored changes-for example, when\nan index is added or files are reorganized.\nData independence is one of the most important benefits of\nusing a DBMS!\n\n16 ---\nResponsibilities of a Database Administrator (DBA)\n\u25aa\nDesigns the database's logical and physical structures\n\u25aa\nManages user access, security, and permissions\n\u25aa\nKeeps the database available and restores it after system\nfailures\n\u25aa\nImproves database performance as requirements change-for\nexample, by optimizing queries, storage, and hardware\nMust understand how a DBMS works!\n\n17 ---\nSummary\n\u25a0A DBMS is software designed to store, manage, and retrieve\ndata efficiently. It ensures data integrity, security, and efficient\naccess.\n\u25a0Advantages of DBMS: Data Independence, Data Integrity and\nSecurity, Concurrent Access, and Transaction Management\n\u25a0Core Components of RDBMS:\n\u25a0\nData D",
+    "text_length": 1000
+  },
+  {
+    "claim_id": "UNKNOWN_CLAIM",
+    "chunk_id": "UNKNOWN_CLAIM_chunk_008",
+    "chunk_index": 8,
+    "source_file": "UNKNOWN_CLAIM.txt",
+    "text": "\u25a0Advantages of DBMS: Data Independence, Data Integrity and\nSecurity, Concurrent Access, and Transaction Management\n\u25a0Core Components of RDBMS:\n\u25a0\nData Definition Language (DDL)\n\u25a0\nData Manipulation Language (DML)\n\u25a0\nQuery Processing\n\u25a0\nTransaction Processing\n\u25a0\nStorage and Buffer Management\n\n18 ---\nQuestions?",
+    "text_length": 304
+  }
+]

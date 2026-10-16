@@ -1,0 +1,10 @@
+{
+  "chunk_count": 8,
+  "min_chunk_length": 304,
+  "max_chunk_length": 1000,
+  "avg_chunk_length": 912.5,
+  "missing_metadata_count": 0,
+  "empty_text_count": 0,
+  "is_valid": true,
+  "chunk_file": "UNKNOWN_CLAIM_chunks.json"
+}
