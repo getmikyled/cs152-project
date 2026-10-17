@@ -2,6 +2,7 @@ from pathlib import Path
 from src.ingestion.pdf_loader import combine_claim_texts, process_pdfs
 from src.preprocessing.text_cleaner import clean_combined_claims
 from src.preprocessing.text_chunker import chunk_cleaned_claims, validate_chunk_files
+from src.rag.chunk_loader import load_all_chunks, save_chunk_manifest
 
 
 def main():
@@ -34,6 +35,13 @@ def main():
     print("Validating text chunks...")
     report_files = validate_chunk_files(processed_dir=processed_dir)
     print(f"Chunk validation completed. Reports created: {len(report_files)}")
+
+    # Step 6: Load chunk JSON files as the input for embeddings and vector store
+    print("Loading chunks for RAG...")
+    chunks = load_all_chunks(processed_dir=processed_dir)
+    manifest_path = save_chunk_manifest(processed_dir=processed_dir, chunks=chunks)
+    print(f"Rag chunk loading completed. Manifest created: {manifest_path is not None}")
+
 
 if __name__ == "__main__":
     main()

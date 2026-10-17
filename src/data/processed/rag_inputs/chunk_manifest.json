@@ -1,0 +1,12 @@
+{
+  "total_chunks": 16,
+  "total_claims": 2,
+  "claim_ids": [
+    "CLM2348023",
+    "UNKNOWN_CLAIM"
+  ],
+  "chunk_counts_by_claim": {
+    "CLM2348023": 8,
+    "UNKNOWN_CLAIM": 8
+  }
+}

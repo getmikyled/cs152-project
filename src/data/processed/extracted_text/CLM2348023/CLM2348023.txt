@@ -1,0 +1,221 @@
+1 ---
+CS 157A
+Introduction to Database 
+Management Systems
+Lecturer: Tahereh Arabghalizi, PhD (She, Her)
+Department of Computer Science
+1
+
+
+ 2 ---
+Introduction to Databases
+
+
+ 3 ---
+The Growing Role of Database Systems
+■In the past, databases were mainly associated with traditional 
+business records, such as employee, customer, and banking 
+data.
+■Today, relational databases and other database technologies 
+support many important applications, including:
+□Web applications and online shopping
+□Product searches on Amazon and eBay
+□Web search engines such as Google
+□Data mining and analytics
+□Scientific and medical databases
+□Social media platforms
+□And much more
+
+
+ 4 ---
+DBMS
+■A Database Management System (DBMS) is a
+software package designed to store, manage and 
+retrieve data efficiently.
+■A DBMS not only stores data but also ensures data 
+integrity, security, and efficient access.
+
+
+ 5 ---
+DBMS Advantages
+ 
+Data independence and efficient access:
+• Applications are insulated from how data is structured and stored.
+ 
+Data integrity and security:
+•
+Ensuring that the data is accurate and accessible only to authorized 
+users.
+ 
+Concurrent access, high availability:
+• Multiple users can access the data simultaneously without issues.
+ 
+Transaction management, Recovery from crash:
+• Ensures data integrity even in cases of system failures.
+Think of a DBMS like a librarian, managing 
+a vast library efficiently, ensuring every 
+book (data) is organized, secure, and easily 
+accessible.
+
+
+ 6 ---
+Database Evolution
+Hierarchical
+1960’s
+1970's
+1980's
+1990’s
+2000’s
+now
+Relational
+Object Bases
+Knowledge Bases
+Network
+XQuery
+SPARQL
+NoSQL, Graph Databases, Distributed SQL, etc.
+primarily for military and government applications.
+simplifying data management with tables
+handle and store data as objects
+stores knowledge in a way that it can be easily 
+accessed and manipulated by AI algorithms.
+for querying and manipulating XML data
+querying and manipulating data stored in graphs of 
+connected entities used in semantic web applications
+to handle big data and complex, unstructured data
+
+
+ 7 ---
+What is a RDBMS System?
+■Manages very large amounts of data
+■Supports efficient access to very large amounts of data
+■Supports concurrent access to very large amounts of data
+■Supports secure access to very large amount of data
+■Maintains the integrity and reliability of the database
+A Relational Database Management System (RDBMS) is a type 
+of DBMS that stores data in a structured format using rows 
+and columns, much like a spreadsheet.
+This tabular format:
+
+
+ 8 ---
+High-level Overview of RDBMS (1)
+■Data Definition Language (DDL): used to define the database 
+schema, such as creating tables and indexes.
+■Data Manipulation Language (DML): used to manipulate existing
+tables (Insert, Update, Delete)
+■Query Processing: user typically interact with RDBMS through
+either a query or a DML statements to manipulate the existing
+content of the database. The query processor translates SQL 
+queries into executable actions.
+
+
+ 9 ---
+High-level Overview of RDBMS (2)
+A query processor consists of two main components:
+1- SQL Compiler: translates SQL statement into internal representation
+called a “query plan.” The query plan is a sequence of actions that will be
+executed by the execution engine.
+2- Execution engine: executes the sequence of operations in the query plan.
+
+
+ 10 ---
+SQL Processing in RDBMS 
+
+
+ 11 ---
+High-level Overview of RDBMS (3)
+Transaction Processing: A transaction is a group of database 
+operations treated as one task.
+For example, transferring money from one bank account to another 
+involves:
+□ Subtracting money from one account
+□ Adding money to the other account
+The database ensures that the entire transaction is completed 
+correctly—or none of it is completed. This helps keep the data 
+accurate and reliable.
+
+
+ 12 ---
+High-level Overview of RDBMS (4)
+▪Storage and Buffer Management: The RDBMS stores data 
+permanently on secondary storage, such as a disk. When the data 
+is needed, it is temporarily loaded into an area of main memory 
+called the buffer cache for faster access.
+▪ Storage manager: The storage manager organizes data on disk 
+and manages the movement of data between the disk and main 
+memory.
+
+
+ 13 ---
+
+
+ 14 ---
+Levels of Abstraction
+■External Level — Multiple User Views: 
+Different users can see different parts of the same 
+database, depending on their needs.
+■Conceptual Level — One Logical Schema:
+Describes the types of information stored in the 
+database and the connections among them.
+■Physical Level — One Physical Schema:
+Describes how and where the data is actually stored.
+View 1
+View 2
+View 3
+Conceptual schema
+Physical schema
+Intuitive example: designing a house
+
+
+ 15 ---
+Data Independence
+Applications are protected from changes in how the 
+database is designed or physically stored:
+■Logical data independence: Applications can continue to 
+work even when the database’s logical design changes—
+for example, when a new attribute is added.
+■Physical data independence: Applications can continue to work 
+even when the way data is stored changes—for example, when 
+an index is added or files are reorganized.
+Data independence is one of the most important benefits of 
+using a DBMS!
+
+
+ 16 ---
+Responsibilities of a Database Administrator (DBA)
+▪
+Designs the database’s logical and physical structures
+▪
+Manages user access, security, and permissions
+▪
+Keeps the database available and restores it after system 
+failures
+▪
+Improves database performance as requirements change—for 
+example, by optimizing queries, storage, and hardware
+Must understand how a DBMS works!
+
+
+ 17 ---
+Summary
+■A DBMS is software designed to store, manage, and retrieve 
+data efficiently. It ensures data integrity, security, and efficient 
+access.
+■Advantages of DBMS: Data Independence, Data Integrity and 
+Security, Concurrent Access, and Transaction Management
+■Core Components of RDBMS: 
+■
+Data Definition Language (DDL)
+■
+Data Manipulation Language (DML)
+■
+Query Processing
+■
+Transaction Processing
+■
+Storage and Buffer Management
+
+
+ 18 ---
+Questions?
