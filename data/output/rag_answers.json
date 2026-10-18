@@ -1,0 +1,27 @@
+[
+  {
+    "question": "What is the total claim amount?",
+    "answer": "No relevant document context was found for this question",
+    "sources": []
+  },
+  {
+    "question": "What diagnosis is mentioned in the claim documents?",
+    "answer": "No relevant document context was found for this question",
+    "sources": []
+  },
+  {
+    "question": "What is the policy number?",
+    "answer": "No relevant document context was found for this question",
+    "sources": []
+  },
+  {
+    "question": "What is the patient's passport number?",
+    "answer": "No relevant document context was found for this question",
+    "sources": []
+  },
+  {
+    "question": "Who is Bill Gates?",
+    "answer": "No relevant document context was found for this question",
+    "sources": []
+  }
+]
