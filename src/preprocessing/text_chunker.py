@@ -129,7 +129,7 @@ def validate_chunk_records(chunk_records: list[dict]) -> dict:
     """
     Validate one list of chunk records and return a simple quality summary.
 
-    This check helps students confirm that chunks have the required metadata,
+    This check helps user confirm that chunks have the required metadata,
     contain text, and have reasonable lengths before the embedding step.
     """
     missing_metadata_count = 0
@@ -166,7 +166,7 @@ def validate_chunk_files(processed_dir: Path) -> list[Path]:
     """
     Create a validation report for each chunk JSON file.
 
-    Reports are saved into data/processed/chunk_reports so students can inspect
+    Reports are saved into data/processed/chunk_reports so users can inspect
     chunk quality before moving to embeddings and vector search.
     """
     chunks_dir = processed_dir / "chunks"

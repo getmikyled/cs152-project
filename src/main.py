@@ -6,6 +6,7 @@ from src.rag.chunk_loader import load_all_chunks, save_chunk_manifest
 from src.config.settings import load_settings
 from src.rag.vector_store import build_vector_store, search_vector_store, print_search_results
 from src.rag.qa_pipeline import print_rag_answers, run_rag_question, save_rag_responses
+from src.validation.claim_schema import save_claim_schema
 
 
 def main():
@@ -81,6 +82,8 @@ def main():
     print("Saving RAG answers.....")
     save_rag_responses(output_dir=output_dir, rag_responses=rag_responses)
 
+    # Step 11: Save the structured extraction schema for ML-ready claim records
+    claim_schema_path = save_claim_schema(output_dir=output_dir)
 
 if __name__ == "__main__":
     main()
