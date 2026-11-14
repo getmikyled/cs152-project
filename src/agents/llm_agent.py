@@ -7,10 +7,10 @@ from langchain_openai import ChatOpenAI
 
 from src.agents.document_tools import (
     ask_claim_documents,
-    filter_claim_by_status,
+    filter_claims_by_status,
     get_claim_fields,
-    get_claim_record_by_id,
-    get_claim_record_by_patient,
+    get_claim_by_id,
+    get_claims_by_patient,
     get_data_quality_status,
     query_claim_dataset,
     summarize_pipeline_outputs,
@@ -34,10 +34,10 @@ UNSAFE_REQUEST_KEYWORDS = {
 ALLOWED_TOOLS = {
     "summarize_pipeline_outputs",
     "get_data_quality_status",
-    "filter_claim_by_status",
+    "filter_claims_by_status",
     "get_claim_fields",
-    "get_claim_record_by_id",
-    "get_claim_record_by_patient",
+    "get_claim_by_id",
+    "get_claims_by_patient",
     "query_claim_dataset",
     "ask_claim_documents",
 }
@@ -188,7 +188,7 @@ def validate_tool_decision(decision: dict, user_request: str) -> dict:
             "reason": "Fallback used because the selected tool was not allowed.",
         }
 
-    if tool_name == "filter_claim_by_status":
+    if tool_name == "filter_claims_by_status":
         status = str(arguments.get("status", "")).title()
 
         if status not in ALLOWED_CLAIM_STATUSES:
@@ -220,7 +220,7 @@ def validate_tool_decision(decision: dict, user_request: str) -> dict:
 
         arguments = {"fields": selected_fields}
 
-    if tool_name == "get_claim_record_by_id":
+    if tool_name == "get_claim_by_id":
         claim_id = str(arguments.get("claim_id") or "").strip()
 
         if not claim_id:
@@ -232,7 +232,7 @@ def validate_tool_decision(decision: dict, user_request: str) -> dict:
 
         arguments = {"claim_id": claim_id}
 
-    if tool_name == "get_claim_record_by_patient":
+    if tool_name == "get_claims_by_patient":
         patient_name = str(arguments.get("patient_name") or "").strip()
 
         if not patient_name:
@@ -556,8 +556,8 @@ def execute_tool_decision(settings: AppSettings, decision: dict) -> dict | list 
     if tool_name == "get_data_quality_status":
         return get_data_quality_status(settings=settings)
 
-    if tool_name == "filter_claim_by_status":
-        return filter_claim_by_status(
+    if tool_name == "filter_claims_by_status":
+        return filter_claims_by_status(
             settings=settings,
             status=arguments["status"],
         )
@@ -568,14 +568,14 @@ def execute_tool_decision(settings: AppSettings, decision: dict) -> dict | list 
             fields=arguments["fields"],
         )
 
-    if tool_name == "get_claim_record_by_id":
-        return get_claim_record_by_id(
+    if tool_name == "get_claim_by_id":
+        return get_claim_by_id(
             settings=settings,
             claim_id=arguments["claim_id"],
         )
 
-    if tool_name == "get_claim_record_by_patient":
-        return get_claim_record_by_patient(
+    if tool_name == "get_claims_by_patient":
+        return get_claims_by_patient(
             settings=settings,
             patient_name=arguments["patient_name"],
         )

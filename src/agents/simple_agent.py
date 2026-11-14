@@ -4,10 +4,10 @@ import re
 
 from src.agents.document_tools import (
     ask_claim_documents,
-    filter_claim_by_status,
+    filter_claims_by_status,
     get_data_quality_status,
     summarize_pipeline_outputs,
-    get_claim_record_by_id
+    get_claim_by_id
 )
 
 from src.config.settings import AppSettings
@@ -54,26 +54,26 @@ def run_document_agent(settings: AppSettings, user_request: str) -> dict:
         tool_name = "summarize_pipeline_outputs"
     
     elif intent == "filter_rejected":
-        result = filter_claim_by_status(settings=settings, status="Rejected")
+        result = filter_claims_by_status(settings=settings, status="Rejected")
         tool_name = "filter_claims_by_status"
 
     elif intent == "filter_pending":
-        result = filter_claim_by_status(settings=settings, status="Pending")
+        result = filter_claims_by_status(settings=settings, status="Pending")
         tool_name = "filter_claims_by_status"
 
     elif intent == "filter_settled":
-        result = filter_claim_by_status(settings=settings, status="Settled")
+        result = filter_claims_by_status(settings=settings, status="Settled")
         tool_name = "filter_claims_by_status"
     
     elif intent == "claim_record_by_id":
         claim_id = extract_claim_id(user_request)
 
         if claim_id:
-            result = get_claim_record_by_id(
+            result = get_claim_by_id(
                 settings=settings,
                 claim_id=claim_id
             )
-            tool_name = "get_claim_record_by_id"
+            tool_name = "get_claim_by_id"
         else:
             result = ask_claim_documents(
                 settings=settings,
