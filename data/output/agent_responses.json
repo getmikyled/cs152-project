@@ -1,0 +1,12 @@
+[
+  {
+    "user_request": "What is the diagnosis mentioned for claim ID {claim_id}?",
+    "intent": "claim_record_by_id",
+    "tool_used": "ask_claim_documents",
+    "result": {
+      "question": "What is the diagnosis mentioned for claim ID {claim_id}?",
+      "answer": "No relevant document context was found for this question",
+      "sources": []
+    }
+  }
+]

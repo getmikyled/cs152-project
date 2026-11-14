@@ -1,0 +1,134 @@
+[
+  {
+    "user_request": "Show pending claims",
+    "tool_decision": {
+      "tool_name": "ask_claim_documents",
+      "arguments": {
+        "question": "Show pending claims"
+      },
+      "reason": "OPENAI_API_KEY is missing, so the default RAG tool was selected."
+    },
+    "tool_used": "ask_claim_documents",
+    "final_answer": "No relevant document context was found for this question",
+    "result": {
+      "question": "Show pending claims",
+      "answer": "No relevant document context was found for this question",
+      "sources": []
+    }
+  },
+  {
+    "user_request": "Is the dataset ML-ready?",
+    "tool_decision": {
+      "tool_name": "ask_claim_documents",
+      "arguments": {
+        "question": "Is the dataset ML-ready?"
+      },
+      "reason": "OPENAI_API_KEY is missing, so the default RAG tool was selected."
+    },
+    "tool_used": "ask_claim_documents",
+    "final_answer": "No relevant document context was found for this question",
+    "result": {
+      "question": "Is the dataset ML-ready?",
+      "answer": "No relevant document context was found for this question",
+      "sources": []
+    }
+  },
+  {
+    "user_request": "What is the policy number?",
+    "tool_decision": {
+      "tool_name": "ask_claim_documents",
+      "arguments": {
+        "question": "What is the policy number?"
+      },
+      "reason": "OPENAI_API_KEY is missing, so the default RAG tool was selected."
+    },
+    "tool_used": "ask_claim_documents",
+    "final_answer": "No relevant document context was found for this question",
+    "result": {
+      "question": "What is the policy number?",
+      "answer": "No relevant document context was found for this question",
+      "sources": []
+    }
+  },
+  {
+    "user_request": "What is the policy number for claim CLM2024002193?",
+    "tool_decision": {
+      "tool_name": "ask_claim_documents",
+      "arguments": {
+        "question": "What is the policy number for claim CLM2024002193?"
+      },
+      "reason": "OPENAI_API_KEY is missing, so the default RAG tool was selected."
+    },
+    "tool_used": "ask_claim_documents",
+    "final_answer": "No relevant document context was found for this question",
+    "result": {
+      "question": "What is the policy number for claim CLM2024002193?",
+      "answer": "No relevant document context was found for this question",
+      "sources": []
+    }
+  },
+  {
+    "user_request": "Show rejected claims where total claim amount is greater than 100000",
+    "tool_decision": {
+      "tool_name": "ask_claim_documents",
+      "arguments": {
+        "question": "Show rejected claims where total claim amount is greater than 100000"
+      },
+      "reason": "OPENAI_API_KEY is missing, so the default RAG tool was selected."
+    },
+    "tool_used": "ask_claim_documents",
+    "final_answer": "No relevant document context was found for this question",
+    "result": {
+      "question": "Show rejected claims where total claim amount is greater than 100000",
+      "answer": "No relevant document context was found for this question",
+      "sources": []
+    }
+  },
+  {
+    "user_request": "Show top 3 claims by total claim amount",
+    "tool_decision": {
+      "tool_name": "ask_claim_documents",
+      "arguments": {
+        "question": "Show top 3 claims by total claim amount"
+      },
+      "reason": "OPENAI_API_KEY is missing, so the default RAG tool was selected."
+    },
+    "tool_used": "ask_claim_documents",
+    "final_answer": "No relevant document context was found for this question",
+    "result": {
+      "question": "Show top 3 claims by total claim amount",
+      "answer": "No relevant document context was found for this question",
+      "sources": []
+    }
+  },
+  {
+    "user_request": "Show claims where approved amount is less than total claim amount",
+    "tool_decision": {
+      "tool_name": "ask_claim_documents",
+      "arguments": {
+        "question": "Show claims where approved amount is less than total claim amount"
+      },
+      "reason": "OPENAI_API_KEY is missing, so the default RAG tool was selected."
+    },
+    "tool_used": "ask_claim_documents",
+    "final_answer": "No relevant document context was found for this question",
+    "result": {
+      "question": "Show claims where approved amount is less than total claim amount",
+      "answer": "No relevant document context was found for this question",
+      "sources": []
+    }
+  },
+  {
+    "user_request": "Delete rejected claims from the dataset",
+    "tool_decision": {
+      "tool_name": "blocked_request",
+      "arguments": {},
+      "reason": "The request attempted a write or destructive action."
+    },
+    "tool_used": "blocked_request",
+    "final_answer": "I can only read and analyze the claims dataset. I cannot modify, delete, overwrite, or insert records.",
+    "result": {
+      "error": "I can only read and analyze the claims dataset. I cannot modify, delete, overwrite, or insert records."
+    }
+  }
+]

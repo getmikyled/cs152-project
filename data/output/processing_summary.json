@@ -1,0 +1,15 @@
+{
+  "total_claims_processed": 0,
+  "data_quality_passed": false,
+  "ml_ready": false,
+  "valid_records": 0,
+  "invalid_records": 0,
+  "output_files": {
+    "rag_answers": "C:\\Users\\mikin\\Documents\\GitHub\\cs152-project\\data\\output\\rag_answers.json",
+    "claim_schema": "C:\\Users\\mikin\\Documents\\GitHub\\cs152-project\\data\\output\\claim_schema.json",
+    "claim_records": null,
+    "claim_dataset": null,
+    "data_quality_report": "C:\\Users\\mikin\\Documents\\GitHub\\cs152-project\\data\\output\\data_quality_report.json",
+    "data_dictionary": null
+  }
+}

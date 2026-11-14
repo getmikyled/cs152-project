@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from main import main as run_full_pipeline
 from src.agents.document_tools import (
-    get_claim_by_id,
+    get_claim_by_id as fetch_claim_by_id,
     load_claim_dataset,
     normalize_claim_record
 )
@@ -137,12 +137,18 @@ def get_claims() -> dict:
 
 # Get the claims with Id
 @app.get("/claims/{claim_id}")
-def get_claim_by_id(claim_id: str) -> dict:
+def get_claim(claim_id: str) -> dict:
     settings = load_settings()
-    record = get_claim_record_by_id(settings=settings, claim_id=claim_id)
+    record = fetch_claim_by_id(settings=settings, claim_id=claim_id)
 
-    if "error" in record:
-        raise HTTPException(status_code=404, detail=record["error"])
+    if isinstance(record, list):
+        detail = "Claim was not found."
+        if record and isinstance(record[0], dict) and record[0].get("error"):
+            detail = str(record[0]["error"])
+        raise HTTPException(status_code=404, detail=detail)
+
+    if isinstance(record, dict) and record.get("error"):
+        raise HTTPException(status_code=404, detail=str(record["error"]))
 
     return record
 
