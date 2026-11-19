@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { getPipelineStatus } from "./api";
 import Overview from "./views/Overview";
 import Ask from "./views/Ask";
-import Claims from "./views/Claims";
+import Lectures from "./views/Lectures";
 import Audit from "./views/Audit";
 
 const VIEWS = [
   { id: "overview", label: "Pipeline" },
   { id: "ask", label: "Ask" },
-  { id: "claims", label: "Claims" },
+  { id: "lectures", label: "Lectures" },
   { id: "audit", label: "Audit trail" },
 ];
 
@@ -43,7 +43,7 @@ export default function App() {
           <span className="brand-mark">DI</span>
           <div>
             <p className="brand-title">Document Intelligence</p>
-            <p className="brand-subtitle">Claims workspace</p>
+            <p className="brand-subtitle">Lecture workspace</p>
           </div>
         </div>
         <nav>
@@ -71,7 +71,7 @@ export default function App() {
         )}
         {view === "overview" && <Overview />}
         {view === "ask" && <Ask />}
-        {view === "claims" && <Claims />}
+        {view === "lectures" && <Lectures />}
         {view === "audit" && <Audit />}
       </main>
     </div>

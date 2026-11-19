@@ -9,7 +9,7 @@ pdfplumber
 
 # RAG and LLM
 langchain
-langchain-openai
+langchain-ollama
 chromadb
 
 # API

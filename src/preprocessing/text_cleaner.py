@@ -31,33 +31,37 @@ def clean_text(text: str) -> str:
 
     return "\n".join(cleaned_lines).strip()
 
-def clean_combined_claims(processed_dir: Path) -> list[Path]:
+def clean_combined_lectures(processed_dir: Path) -> list[Path]:
     """
-    Clean every combined claim text file.
+    Clean every combined lecture text file.
 
-    Input files are read from data/processed/combined_claims. Cleaned files are
-    saved into data/processed/cleaned_claims with the same claim ID filename.
+    Input files are read from data/processed/combined_lectures. Cleaned files are
+    saved into data/processed/cleaned_lectures with the same document ID filename.
     """
-    combined_claims_dir = processed_dir / "combined_claims"
-    cleaned_claims_dir = processed_dir / "cleaned_claims"
-    cleaned_claims_dir.mkdir(parents=True, exist_ok=True)
+    combined_lectures_dir = processed_dir / "combined_lectures"
+    if not combined_lectures_dir.exists():
+        combined_lectures_dir = processed_dir / "combined_claims"
+    cleaned_lectures_dir = processed_dir / "cleaned_lectures"
+    if not cleaned_lectures_dir.exists() and (processed_dir / "cleaned_claims").exists():
+        cleaned_lectures_dir = processed_dir / "cleaned_claims"
+    cleaned_lectures_dir.mkdir(parents=True, exist_ok=True)
     cleaned_files = []
 
-    if not combined_claims_dir.exists():
-        print(f"No combined claims folder found in {combined_claims_dir}")
+    if not combined_lectures_dir.exists():
+        print(f"No combined lectures folder found in {combined_lectures_dir}")
         return cleaned_files
 
-    combined_files = sorted(combined_claims_dir.glob("*.txt"))
+    combined_files = sorted(combined_lectures_dir.glob("*.txt"))
 
     if not combined_files:
-        print(f"No combined claim files found in {combined_claims_dir}")
+        print(f"No combined lecture files found in {combined_lectures_dir}")
         return cleaned_files
 
     for combined_file in combined_files:
-        output_path = cleaned_claims_dir / combined_file.name
+        output_path = cleaned_lectures_dir / combined_file.name
 
         if output_path.exists():
-            print(f"Skipping already cleaned claim text: {output_path}")
+            print(f"Skipping already cleaned lecture text: {output_path}")
             cleaned_files.append(output_path)
             continue
 
@@ -67,6 +71,6 @@ def clean_combined_claims(processed_dir: Path) -> list[Path]:
         output_path.write_text(cleaned_text, encoding="utf-8")
         cleaned_files.append(output_path)
 
-        print(f"Cleaned claim text created: {output_path}")
+        print(f"Cleaned lecture text created: {output_path}")
 
     return cleaned_files

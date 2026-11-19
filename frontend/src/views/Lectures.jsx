@@ -1,31 +1,32 @@
 import { useEffect, useState } from "react";
-import { getClaim, getClaims } from "../api";
+import { getLecture, getLectures } from "../api";
 
 const COLUMNS = [
-  "claim_id",
-  "patient_name",
-  "claim_status",
-  "diagnosis",
-  "total_claim_amount",
+  "document_id",
+  "document_type",
+  "course_code",
+  "lecture_title",
+  "instructor",
+  "topics",
 ];
 
-export default function Claims() {
+export default function Lectures() {
   const [records, setRecords] = useState([]);
   const [selected, setSelected] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getClaims()
+    getLectures()
       .then((data) => setRecords(data.records || []))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
 
-  async function openClaim(claimId) {
+  async function openLecture(documentId) {
     setError("");
     try {
-      setSelected(await getClaim(claimId));
+      setSelected(await getLecture(documentId));
     } catch (err) {
       setSelected(null);
       setError(err.message);
@@ -36,16 +37,16 @@ export default function Claims() {
     <section>
       <header className="page-header">
         <div>
-          <h1>Claims</h1>
-          <p>Rows from claim_dataset.csv. Select a claim to load its full record.</p>
+          <h1>Lectures</h1>
+          <p>Rows extracted from lecture slides and notes. Select a row to load the full record.</p>
         </div>
       </header>
 
       {error && <p className="error">{error}</p>}
-      {loading && <p className="muted">Loading claims...</p>}
+      {loading && <p className="muted">Loading lectures...</p>}
 
       {!loading && records.length === 0 && !error && (
-        <p className="muted">No claim rows were returned.</p>
+        <p className="muted">No lecture rows were returned.</p>
       )}
 
       {records.length > 0 && (
@@ -61,9 +62,9 @@ export default function Claims() {
             <tbody>
               {records.map((record) => (
                 <tr
-                  key={record.claim_id}
-                  onClick={() => openClaim(record.claim_id)}
-                  className={selected?.claim_id === record.claim_id ? "selected" : ""}
+                  key={record.document_id}
+                  onClick={() => openLecture(record.document_id)}
+                  className={selected?.document_id === record.document_id ? "selected" : ""}
                 >
                   {COLUMNS.map((column) => (
                     <td key={column}>{formatCell(record[column])}</td>
@@ -77,7 +78,7 @@ export default function Claims() {
 
       {selected && (
         <article className="card block">
-          <h2>{selected.claim_id}</h2>
+          <h2>{selected.document_id}</h2>
           <dl className="record-grid">
             {Object.entries(selected).map(([key, value]) => (
               <div key={key}>

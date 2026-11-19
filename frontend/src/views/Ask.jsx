@@ -2,15 +2,15 @@ import { useState } from "react";
 import { askAgent, askRag } from "../api";
 
 const RAG_EXAMPLES = [
-  "What is the total claim amount?",
-  "What diagnosis is mentioned in the claim documents?",
-  "What is the policy number?",
+  "What is this lecture about?",
+  "Who is the instructor?",
+  "What topics are covered?",
 ];
 
 const AGENT_EXAMPLES = [
   "What is the data quality status?",
   "Summarize the pipeline outputs",
-  "Show rejected claims",
+  "Show slide documents",
 ];
 
 export default function Ask() {
@@ -49,7 +49,7 @@ export default function Ask() {
         <div>
           <h1>Ask</h1>
           <p>
-            RAG answers from retrieved claim chunks. The agent picks a read-only tool, then answers from that tool result.
+            RAG answers from retrieved lecture slides and notes. The agent picks a read-only tool, then answers from that tool result.
           </p>
         </div>
       </header>
@@ -152,7 +152,7 @@ function RagResult({ response }) {
             <li key={`${source.source_number}-${source.chunk_id}`}>
               <strong>Source {source.source_number}</strong>
               <span>{source.chunk_id}</span>
-              <span>Claim {source.claim_id ?? "unknown"}</span>
+              <span>Document {source.document_id ?? source.claim_id ?? "unknown"}</span>
               <span>Chunk {source.chunk_index ?? "unknown"}</span>
               <span>Distance {source.cosine_distance}</span>
             </li>

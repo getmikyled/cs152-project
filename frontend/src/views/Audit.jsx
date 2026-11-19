@@ -18,7 +18,7 @@ export default function Audit() {
       <header className="page-header">
         <div>
           <h1>Audit trail</h1>
-          <p>Each agent question is stored with the tool it used and the final answer.</p>
+          <p>Each lecture question is stored with the tool it used and the final answer.</p>
         </div>
       </header>
 

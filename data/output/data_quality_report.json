@@ -1,7 +1,7 @@
 {
-  "total_records": 0,
-  "valid_records": 0,
+  "total_records": 1,
+  "valid_records": 1,
   "invalid_records": 0,
   "issues": [],
-  "is_ml_ready": false
+  "is_ml_ready": true
 }

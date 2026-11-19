@@ -3,19 +3,22 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
-from langchain_openai import ChatOpenAI
-
 from src.agents.document_tools import (
-    ask_claim_documents,
-    filter_claims_by_status,
-    get_claim_fields,
-    get_claim_by_id,
-    get_claims_by_patient,
+    ask_lecture_documents,
+    filter_documents_by_type,
+    get_lecture_fields,
+    get_lecture_by_id,
+    get_documents_by_course,
     get_data_quality_status,
-    query_claim_dataset,
+    query_lecture_dataset,
     summarize_pipeline_outputs,
 )
-from src.config.settings import AppSettings, validate_openai_settings
+from src.config.settings import (
+    AppSettings,
+    invoke_chat,
+    response_text,
+    validate_ollama_settings,
+)
 
 
 MAX_QUERY_LIMIT = 20
@@ -34,27 +37,24 @@ UNSAFE_REQUEST_KEYWORDS = {
 ALLOWED_TOOLS = {
     "summarize_pipeline_outputs",
     "get_data_quality_status",
-    "filter_claims_by_status",
-    "get_claim_fields",
-    "get_claim_by_id",
-    "get_claims_by_patient",
-    "query_claim_dataset",
-    "ask_claim_documents",
+    "filter_documents_by_type",
+    "get_lecture_fields",
+    "get_lecture_by_id",
+    "get_documents_by_course",
+    "query_lecture_dataset",
+    "ask_lecture_documents",
 }
 
-ALLOWED_CLAIM_STATUSES = {"Settled", "Rejected", "Pending"}
-ALLOWED_CLAIM_FIELDS = {
-    "claim_id",
-    "policy_number",
-    "patient_name",
-    "hospital_name",
-    "diagnosis",
-    "admission_date",
-    "discharge_date",
-    "claim_type",
-    "total_claim_amount",
-    "approved_amount",
-    "claim_status",
+ALLOWED_DOCUMENT_TYPES = {"slides", "notes", "mixed"}
+ALLOWED_LECTURE_FIELDS = {
+    "document_id",
+    "document_type",
+    "course_code",
+    "course_title",
+    "lecture_title",
+    "instructor",
+    "topics",
+    "key_points",
 }
 
 
@@ -73,23 +73,21 @@ insert, drop, truncate, or modify records, do not choose a data tool.
 
 Allowed tools:
 1. summarize_pipeline_outputs
-   Use for pipeline summaries, processed claim counts, and output artifacts.
+   Use for pipeline summaries, processed lecture counts, and output artifacts.
 2. get_data_quality_status
    Use for data quality, validation, ML-ready status, and required fields.
-3. query_claim_dataset
-   Use for structured CSV questions that need selected columns, filters,
-   sorting, limits, claim IDs, patient names, statuses, diagnosis, policy
-   numbers, claim amounts, or exact field lookups. Examples:
-   "what is the policy number",
-   "what is the policy number for claim CLM2024002193",
-   "what is the diagnosis for claim CLM2024001847",
-   "show rejected claims above 100000",
-   "show policy number and diagnosis for settled claims",
-   "top 3 claims by total amount",
-   "claims where approved amount is less than total amount".
-4. ask_claim_documents
-   Use for natural-language questions that need evidence from claim documents.
-   Do not use this for structured CSV field lookups.
+3. query_lecture_dataset
+   Use for structured CSV questions about lecture slides and notes: course
+   code, course title, lecture title, instructor, topics, key points, and
+   document type. Examples:
+   "what is the lecture title",
+   "who is the instructor",
+   "which documents are slides",
+   "what topics are covered",
+   "show notes for CS157A".
+4. ask_lecture_documents
+   Use for natural-language questions that need evidence from the lecture
+   slides or notes. Do not use this for structured CSV field lookups.
 
 Return only valid JSON in this exact shape:
 {{
@@ -98,29 +96,22 @@ Return only valid JSON in this exact shape:
   "reason": "short reason"
 }}
 
-For ask_claim_documents, arguments must be:
+For ask_lecture_documents, arguments must be:
 {{
   "question": "the original user question"
 }}
 
-For query_claim_dataset, arguments must be:
+For query_lecture_dataset, arguments must be:
 {{
   "query_plan": {{
-    "select": ["claim_id", "policy_number"],
+    "select": ["document_id", "lecture_title", "topics"],
     "filters": [
-      {{"column": "claim_status", "operator": "equals", "value": "Rejected"}}
+      {{"column": "document_type", "operator": "equals", "value": "slides"}}
     ],
-  "sort_by": "total_claim_amount",
-  "sort_order": "desc",
+  "sort_by": "course_code",
+  "sort_order": "asc",
   "limit": 10
   }}
-}}
-
-For column-to-column comparisons, use value_column:
-{{
-  "column": "approved_amount",
-  "operator": "less_than",
-  "value_column": "total_claim_amount"
 }}
 
 Supported query operators:
@@ -128,16 +119,15 @@ equals, not_equals, contains, greater_than, less_than,
 greater_than_or_equal, less_than_or_equal
 
 Valid CSV fields:
-claim_id, policy_number, patient_name, hospital_name, diagnosis,
-admission_date, discharge_date, claim_type, total_claim_amount,
-approved_amount, claim_status
+document_id, document_type, course_code, course_title, lecture_title,
+instructor, topics, key_points
+
+document_type values are slides, notes, or mixed.
 
 Query safety:
 - The maximum query limit is {MAX_QUERY_LIMIT}.
 - If the user does not request a limit, use {DEFAULT_QUERY_LIMIT}.
 - Never create a plan that modifies data.
-- Amount fields in this project represent Indian Rupees.
-- Do not assume USD or dollars.
 
 User request:
 {user_request}
@@ -183,24 +173,24 @@ def validate_tool_decision(decision: dict, user_request: str) -> dict:
 
     if tool_name not in ALLOWED_TOOLS:
         return {
-            "tool_name": "ask_claim_documents",
+            "tool_name": "ask_lecture_documents",
             "arguments": {"question": user_request},
             "reason": "Fallback used because the selected tool was not allowed.",
         }
 
-    if tool_name == "filter_claims_by_status":
-        status = str(arguments.get("status", "")).title()
+    if tool_name == "filter_documents_by_type":
+        document_type = str(arguments.get("document_type", "")).lower()
 
-        if status not in ALLOWED_CLAIM_STATUSES:
+        if document_type not in ALLOWED_DOCUMENT_TYPES:
             return {
-                "tool_name": "ask_claim_documents",
+                "tool_name": "ask_lecture_documents",
                 "arguments": {"question": user_request},
-                "reason": "Fallback used because the claim status was not supported.",
+                "reason": "Fallback used because the document type was not supported.",
             }
 
-        arguments = {"status": status}
+        arguments = {"document_type": document_type}
 
-    if tool_name == "get_claim_fields":
+    if tool_name == "get_lecture_fields":
         fields = arguments.get("fields") or []
 
         if isinstance(fields, str):
@@ -209,49 +199,49 @@ def validate_tool_decision(decision: dict, user_request: str) -> dict:
         selected_fields = [
             str(field)
             for field in fields
-            if str(field) in ALLOWED_CLAIM_FIELDS
+            if str(field) in ALLOWED_LECTURE_FIELDS
         ]
 
-        if "claim_id" not in selected_fields:
-            selected_fields.insert(0, "claim_id")
+        if "document_id" not in selected_fields:
+            selected_fields.insert(0, "document_id")
 
         if len(selected_fields) == 1:
-            selected_fields.append("policy_number")
+            selected_fields.append("lecture_title")
 
         arguments = {"fields": selected_fields}
 
-    if tool_name == "get_claim_by_id":
-        claim_id = str(arguments.get("claim_id") or "").strip()
+    if tool_name == "get_lecture_by_id":
+        document_id = str(arguments.get("document_id") or "").strip()
 
-        if not claim_id:
+        if not document_id:
             return {
-                "tool_name": "get_claim_fields",
-                "arguments": {"fields": ["claim_id", "policy_number"]},
-                "reason": "Fallback used because no claim ID was provided.",
+                "tool_name": "get_lecture_fields",
+                "arguments": {"fields": ["document_id", "lecture_title"]},
+                "reason": "Fallback used because no document ID was provided.",
             }
 
-        arguments = {"claim_id": claim_id}
+        arguments = {"document_id": document_id}
 
-    if tool_name == "get_claims_by_patient":
-        patient_name = str(arguments.get("patient_name") or "").strip()
+    if tool_name == "get_documents_by_course":
+        course_code = str(arguments.get("course_code") or "").strip()
 
-        if not patient_name:
+        if not course_code:
             return {
-                "tool_name": "get_claim_fields",
-                "arguments": {"fields": ["claim_id", "patient_name"]},
-                "reason": "Fallback used because no patient name was provided.",
+                "tool_name": "get_lecture_fields",
+                "arguments": {"fields": ["document_id", "course_code"]},
+                "reason": "Fallback used because no course code was provided.",
             }
 
-        arguments = {"patient_name": patient_name}
+        arguments = {"course_code": course_code}
 
-    if tool_name == "query_claim_dataset":
+    if tool_name == "query_lecture_dataset":
         query_plan = validate_query_plan(
             query_plan=arguments.get("query_plan") or {},
             user_request=user_request,
         )
         arguments = {"query_plan": query_plan}
 
-    if tool_name == "ask_claim_documents":
+    if tool_name == "ask_lecture_documents":
         question = str(arguments.get("question") or user_request)
         arguments = {"question": question}
 
@@ -287,7 +277,7 @@ def build_blocked_agent_response(user_request: str) -> dict:
     This keeps the agent helpful while making its read-only boundary explicit.
     """
     final_answer = (
-        "I can only read and analyze the claims dataset. "
+        "I can only read and analyze the lecture dataset. "
         "I cannot modify, delete, overwrite, or insert records."
     )
 
@@ -434,17 +424,17 @@ def validate_query_plan(query_plan: dict, user_request: str) -> dict:
         "greater_than_or_equal",
         "less_than_or_equal",
     }
-    selected_fields = query_plan.get("select") or list(ALLOWED_CLAIM_FIELDS)
+    selected_fields = query_plan.get("select") or list(ALLOWED_LECTURE_FIELDS)
 
     if isinstance(selected_fields, str):
         selected_fields = [selected_fields]
 
     selected_fields = [
-        field for field in selected_fields if field in ALLOWED_CLAIM_FIELDS
+        field for field in selected_fields if field in ALLOWED_LECTURE_FIELDS
     ]
 
     if not selected_fields:
-        selected_fields = ["claim_id", "policy_number", "claim_status"]
+        selected_fields = ["document_id", "lecture_title", "document_type"]
 
     validated_filters = []
 
@@ -455,7 +445,7 @@ def validate_query_plan(query_plan: dict, user_request: str) -> dict:
         column = filter_rule.get("column")
         operator = filter_rule.get("operator", "equals")
 
-        if column not in ALLOWED_CLAIM_FIELDS:
+        if column not in ALLOWED_LECTURE_FIELDS:
             continue
 
         if operator not in supported_operators:
@@ -467,7 +457,7 @@ def validate_query_plan(query_plan: dict, user_request: str) -> dict:
                 "operator": operator,
                 "value": filter_rule.get("value"),
                 "value_column": filter_rule.get("value_column")
-                if filter_rule.get("value_column") in ALLOWED_CLAIM_FIELDS
+                if filter_rule.get("value_column") in ALLOWED_LECTURE_FIELDS
                 else None,
             }
         )
@@ -476,7 +466,7 @@ def validate_query_plan(query_plan: dict, user_request: str) -> dict:
     sort_order = str(query_plan.get("sort_order", "asc")).lower()
     limit = query_plan.get("limit")
 
-    if sort_by not in ALLOWED_CLAIM_FIELDS:
+    if sort_by not in ALLOWED_LECTURE_FIELDS:
         sort_by = None
 
     if sort_order not in {"asc", "desc"}:
@@ -510,26 +500,21 @@ def select_tool_with_llm(settings: AppSettings, user_request: str) -> dict:
 
     The returned decision is validated before any tool is executed.
     """
-    if not validate_openai_settings(settings=settings):
+    if not validate_ollama_settings(settings=settings):
         return {
-            "tool_name": "ask_claim_documents",
+            "tool_name": "ask_lecture_documents",
             "arguments": {"question": user_request},
-            "reason": "OPENAI_API_KEY is missing, so the default RAG tool was selected.",
+            "reason": "Ollama is not running, so the default RAG tool was selected.",
         }
 
-    chat_model = ChatOpenAI(
-        model=settings.chat_model,
-        api_key=settings.openai_api_key,
-        temperature=0,
-    )
     prompt = build_tool_selection_prompt(user_request=user_request)
-    response = chat_model.invoke(prompt)
+    response = invoke_chat(settings, prompt)
 
     try:
-        raw_decision = parse_tool_decision(response.content)
+        raw_decision = parse_tool_decision(response_text(response))
     except json.JSONDecodeError:
         raw_decision = {
-            "tool_name": "ask_claim_documents",
+            "tool_name": "ask_lecture_documents",
             "arguments": {"question": user_request},
             "reason": "Fallback used because the LLM returned invalid JSON.",
         }
@@ -556,37 +541,37 @@ def execute_tool_decision(settings: AppSettings, decision: dict) -> dict | list 
     if tool_name == "get_data_quality_status":
         return get_data_quality_status(settings=settings)
 
-    if tool_name == "filter_claims_by_status":
-        return filter_claims_by_status(
+    if tool_name == "filter_documents_by_type":
+        return filter_documents_by_type(
             settings=settings,
-            status=arguments["status"],
+            document_type=arguments["document_type"],
         )
 
-    if tool_name == "get_claim_fields":
-        return get_claim_fields(
+    if tool_name == "get_lecture_fields":
+        return get_lecture_fields(
             settings=settings,
             fields=arguments["fields"],
         )
 
-    if tool_name == "get_claim_by_id":
-        return get_claim_by_id(
+    if tool_name == "get_lecture_by_id":
+        return get_lecture_by_id(
             settings=settings,
-            claim_id=arguments["claim_id"],
+            document_id=arguments["document_id"],
         )
 
-    if tool_name == "get_claims_by_patient":
-        return get_claims_by_patient(
+    if tool_name == "get_documents_by_course":
+        return get_documents_by_course(
             settings=settings,
-            patient_name=arguments["patient_name"],
+            course_code=arguments["course_code"],
         )
 
-    if tool_name == "query_claim_dataset":
-        return query_claim_dataset(
+    if tool_name == "query_lecture_dataset":
+        return query_lecture_dataset(
             settings=settings,
             query_plan=arguments["query_plan"],
         )
 
-    return ask_claim_documents(
+    return ask_lecture_documents(
         settings=settings,
         question=arguments.get("question", ""),
     )
@@ -613,11 +598,8 @@ Rules:
 - Do not invent facts that are not present in the tool result.
 - If the tool result contains records, summarize the matching records clearly.
 - If the result is empty, say no matching records were found.
-- Keep the answer concise and business-friendly.
-- Mention key claim IDs when they are available.
-- Amount fields such as total_claim_amount and approved_amount are in Indian Rupees.
-- Format amount values using ₹.
-- Never use $, USD, or dollars unless the tool result explicitly says USD.
+- Keep the answer concise and useful for a student.
+- Mention document IDs, lecture titles, instructors, and topics when they are available.
 
 User request:
 {user_request}
@@ -665,22 +647,17 @@ def generate_final_answer(
     The raw tool result is still saved in the response for auditability, while
     this answer is the user-facing explanation.
     """
-    if not validate_openai_settings(settings=settings):
+    if not validate_ollama_settings(settings=settings):
         return build_fallback_final_answer(tool_result=tool_result)
 
-    chat_model = ChatOpenAI(
-        model=settings.chat_model,
-        api_key=settings.openai_api_key,
-        temperature=0,
-    )
     prompt = build_final_answer_prompt(
         user_request=user_request,
         tool_name=tool_name,
         tool_result=tool_result,
     )
-    response = chat_model.invoke(prompt)
+    response = invoke_chat(settings, prompt)
 
-    return response.content.strip()
+    return response_text(response)
 
 
 def run_llm_document_agent(settings: AppSettings, user_request: str) -> dict:

@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 REQUIRED_CHUNK_FIELDS = {
-    "claim_id",
+    "document_id",
     "chunk_id",
     "chunk_index",
     "source_file",
@@ -40,7 +40,7 @@ def create_text_chunks(text: str, chunk_size: int = 1000, overlap: int = 150) ->
 
 # Build chunk records
 def build_chunk_records(
-    claim_id: str,
+    document_id: str,
     source_file: str,
     chunks: list[str]
 ) -> list[dict]:
@@ -48,15 +48,15 @@ def build_chunk_records(
     Convert plain text chunks into metadata-rich chunk records.
 
     Metadata helps the RAG pipeline understand where each chunk came from.
-    Later, retrieval results can point back to the claim ID and source file.
+    Later, retrieval results can point back to the document ID and source file.
     """
     chunk_records = []
 
     for index, chunk_text in enumerate(chunks, start=1):
         chunk_records.append(
             {
-                "claim_id": claim_id,
-                "chunk_id": f"{claim_id}_chunk_{index:03d}",
+                "document_id": document_id,
+                "chunk_id": f"{document_id}_chunk_{index:03d}",
                 "chunk_index": index,
                 "source_file": source_file,
                 "text": chunk_text,
@@ -66,51 +66,51 @@ def build_chunk_records(
     return chunk_records
 
 # Apply chunking on cleaned dataset
-def chunk_cleaned_claims(
+def chunk_cleaned_lectures(
     processed_dir: Path,
     chunk_size: int = 1000,
     overlap: int = 150
 ) -> list[Path]:
     """
-    Create RAG-ready chunks from every cleaned claim text file.
+    Create RAG-ready chunks from every cleaned lecture text file.
 
-    Input files are read from data/processed/cleaned_claims. Chunk JSON files
-    are saved into data/processed/chunks with one JSON file per claim.
+    Input files are read from data/processed/cleaned_lectures. Chunk JSON files
+    are saved into data/processed/chunks with one JSON file per lecture.
     """
-    cleaned_claims_dir = processed_dir / "cleaned_claims"
+    cleaned_lectures_dir = processed_dir / "cleaned_lectures"
+    if not cleaned_lectures_dir.exists():
+        cleaned_lectures_dir = processed_dir / "cleaned_claims"
     chunks_output_dir = processed_dir / "chunks"
     chunks_output_dir.mkdir(parents=True, exist_ok=True)
     chunk_files = []
 
-    if not cleaned_claims_dir.exists():
-        print(f"No Cleaned claims folder found in {cleaned_claims_dir}")
+    if not cleaned_lectures_dir.exists():
+        print(f"No cleaned lectures folder found in {cleaned_lectures_dir}")
         return chunk_files
 
-    cleaned_files = sorted(cleaned_claims_dir.glob("*.txt"))
+    cleaned_files = sorted(cleaned_lectures_dir.glob("*.txt"))
 
     if not cleaned_files:
-        print(f"No Cleaned claim files found in {cleaned_claims_dir}")
+        print(f"No cleaned lecture files found in {cleaned_lectures_dir}")
         return chunk_files
 
     for cleaned_file in cleaned_files:
-        claim_id = cleaned_file.stem
-        output_path = chunks_output_dir / f"{claim_id}_chunks.json"
+        document_id = cleaned_file.stem
+        output_path = chunks_output_dir / f"{document_id}_chunks.json"
 
         if output_path.exists():
-            print(f"Skipping already chunked claim text: {output_path}")
+            print(f"Skipping already chunked lecture text: {output_path}")
             chunk_files.append(output_path)
             continue
 
         cleaned_text = cleaned_file.read_text(encoding="utf-8")
-        # Creating Chunks
         chunks = create_text_chunks(
             text=cleaned_text,
             chunk_size=chunk_size,
             overlap=overlap
         )
-        #Creating chunk records with
         chunk_records = build_chunk_records(
-            claim_id=claim_id,
+            document_id=document_id,
             source_file=cleaned_file.name,
             chunks=chunks
         )
@@ -137,7 +137,10 @@ def validate_chunk_records(chunk_records: list[dict]) -> dict:
     chunk_lengths = []
 
     for chunk_record in chunk_records:
-        missing_fields = REQUIRED_CHUNK_FIELDS - set(chunk_record)
+        record_fields = set(chunk_record)
+        if "claim_id" in record_fields:
+            record_fields.add("document_id")
+        missing_fields = REQUIRED_CHUNK_FIELDS - record_fields
 
         if missing_fields:
             missing_metadata_count += 1

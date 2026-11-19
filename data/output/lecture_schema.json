@@ -1,0 +1,110 @@
+{
+  "properties": {
+    "document_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Id derived from the lecture file name",
+      "title": "Document Id"
+    },
+    "document_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "slides, notes, or mixed",
+      "title": "Document Type"
+    },
+    "course_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Course code such as CS157A",
+      "title": "Course Code"
+    },
+    "course_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Name of the course",
+      "title": "Course Title"
+    },
+    "lecture_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Title of the lecture",
+      "title": "Lecture Title"
+    },
+    "instructor": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Instructor named in the document",
+      "title": "Instructor"
+    },
+    "topics": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Comma-separated topics covered in the slides or notes",
+      "title": "Topics"
+    },
+    "key_points": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Short summary of the main points a student should remember",
+      "title": "Key Points"
+    }
+  },
+  "title": "LectureRecord",
+  "type": "object"
+}

@@ -1,20 +1,16 @@
 import json
 from pathlib import Path
-from src.validation.claim_schema import ClaimRecord
+from src.validation.lecture_schema import LectureRecord
 
 REQUIRED_FIELDS = [
-    "claim_id",
-    "policy_number",
-    "patient_name",
-    "hospital_name",
-    "diagnosis",
-    "admission_date",
-    "total_claim_amount",
-    "claim_status"
+    "document_id",
+    "lecture_title",
+    "topics",
 ]
+ALLOWED_DOCUMENT_TYPES = {"slides", "notes", "mixed", "unknown"}
 
-# Validate one extracted claim record for basic ML readiness
-def validate_claim_record(record: ClaimRecord) -> list[str]:
+# Validate one extracted lecture record for basic study-data readiness
+def validate_lecture_record(record: LectureRecord) -> list[str]:
     issues = []
     for field_name in REQUIRED_FIELDS:
         value = getattr(record, field_name)
@@ -22,44 +18,34 @@ def validate_claim_record(record: ClaimRecord) -> list[str]:
         if value is None or value == "":
             issues.append(f"Missing required field: {field_name}")
 
-    if record.total_claim_amount is not None and record.total_claim_amount <= 0:
-        issues.append("total_claim_amount must be greater than 0")
-
-    if record.approved_amount is not None and record.approved_amount < 0:
-            issues.append("approved_amount cannot be negative")
-
-    if (
-         record.total_claim_amount is not None
-         and record.approved_amount is not None
-         and record.approved_amount > record.total_claim_amount
-    ):
-        issues.append("approved_amount cannot be greater than total_claim_amount")
+    if record.document_type and record.document_type.lower() not in ALLOWED_DOCUMENT_TYPES:
+        issues.append("document_type must be slides, notes, mixed, or unknown")
 
     return issues
 
-# Validate all extracted claim records and build a summary report
-def validate_claim_records(claim_records: list[ClaimRecord]) -> dict:
-    seen_claim_ids = set()
+# Validate all extracted lecture records and build a summary report
+def validate_lecture_records(lecture_records: list[LectureRecord]) -> dict:
+    seen_document_ids = set()
     record_issues = []
      
-    for index, record in enumerate(claim_records, start = 1):
-        issues = validate_claim_record(record)
+    for index, record in enumerate(lecture_records, start = 1):
+        issues = validate_lecture_record(record)
 
-        if record.claim_id:
-            if record.claim_id in seen_claim_ids:
-                issues.append("Duplicate claim_id found: {record.claim_id}")
-            seen_claim_ids.add(record.claim_id)
+        if record.document_id:
+            if record.document_id in seen_document_ids:
+                issues.append(f"Duplicate document_id found: {record.document_id}")
+            seen_document_ids.add(record.document_id)
 
         if issues:
             record_issues.append(
                 {
                     "row_number": index,
-                    "claim_id": record.claim_id,
+                    "document_id": record.document_id,
                     "issues": issues
                 }
             )
     invalid_records = len(record_issues)
-    total_records = len(claim_records)
+    total_records = len(lecture_records)
 
     return {
         "total_records": total_records,

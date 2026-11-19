@@ -21,7 +21,152 @@
   },
   {
     "question": "Who is Bill Gates?",
-    "answer": "No relevant document context was found for this question",
-    "sources": []
+    "answer": "Document context does not contain enough information to answer who Bill Gates is. The provided document context only discusses database management systems, their evolution, and types of DBMS, but does not mention Bill Gates.",
+    "sources": [
+      {
+        "source_number": 1,
+        "chunk_id": "CLM2348023_chunk_001",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 1,
+        "cosine_distance": 0.5172606110572815
+      },
+      {
+        "source_number": 2,
+        "chunk_id": "CLM2348023_chunk_003",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 3,
+        "cosine_distance": 0.5972287058830261
+      },
+      {
+        "source_number": 3,
+        "chunk_id": "CLM2348023_chunk_004",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 4,
+        "cosine_distance": 0.600648045539856
+      }
+    ]
+  },
+  {
+    "question": "What is this lecture about?",
+    "answer": "This lecture appears to be about Introduction to Database Management Systems (DBMS) specifically focusing on Relational Database Management Systems (RDBMS). The lecture covers the growing role of database systems, the core components of a DBMS, and the high-level overview of RDBMS, including data definition language (DDL), data manipulation language (DML), and query processing.",
+    "sources": [
+      {
+        "source_number": 1,
+        "chunk_id": "CLM2348023_chunk_001",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 1,
+        "cosine_distance": 0.5244464874267578
+      },
+      {
+        "source_number": 2,
+        "chunk_id": "CLM2348023_chunk_008",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 8,
+        "cosine_distance": 0.5304044485092163
+      },
+      {
+        "source_number": 3,
+        "chunk_id": "CLM2348023_chunk_004",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 4,
+        "cosine_distance": 0.5354909896850586
+      }
+    ]
+  },
+  {
+    "question": "Who is the instructor?",
+    "answer": "The instructor's name is Tahereh Arabghalizi, PhD (She, Her).",
+    "sources": [
+      {
+        "source_number": 1,
+        "chunk_id": "CLM2348023_chunk_001",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 1,
+        "cosine_distance": 0.5322577357292175
+      },
+      {
+        "source_number": 2,
+        "chunk_id": "CLM2348023_chunk_004",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 4,
+        "cosine_distance": 0.556423544883728
+      },
+      {
+        "source_number": 3,
+        "chunk_id": "CLM2348023_chunk_007",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 7,
+        "cosine_distance": 0.5955361127853394
+      }
+    ]
+  },
+  {
+    "question": "What topics are covered?",
+    "answer": "The document context covers the following topics:\n\n1. Introduction to Database Management Systems (DBMS) (Source 3, Chunk 1)\n2. High-level Overview of RDBMS (Source 2, Chunk 4-9)\n3. Core Components of RDBMS (Source 1, Chunk 8)\n\nThese topics seem to be related to the basics of database management systems, including the structure of relational databases, data definition language, data manipulation language, query processing, and transaction management.",
+    "sources": [
+      {
+        "source_number": 1,
+        "chunk_id": "CLM2348023_chunk_008",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 8,
+        "cosine_distance": 0.5026934146881104
+      },
+      {
+        "source_number": 2,
+        "chunk_id": "CLM2348023_chunk_004",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 4,
+        "cosine_distance": 0.5274475812911987
+      },
+      {
+        "source_number": 3,
+        "chunk_id": "CLM2348023_chunk_001",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 1,
+        "cosine_distance": 0.5489100217819214
+      }
+    ]
+  },
+  {
+    "question": "What is a database management system?",
+    "answer": "According to the document context, a Database Management System (DBMS) is a software package designed to store, manage, and retrieve data efficiently. It not only stores data but also ensures data integrity, security, and efficient access. (Source 4)\n\nIn simpler terms, a DBMS acts as a librarian, managing a vast collection of data, ensuring it is organized, secure, and easily accessible. (Source 4)\n\nThis definition is further supported by the explanation of a Relational Database Management System (RDBMS), which is a type of DBMS that stores data in a structured format using rows and columns, much like a spreadsheet. (Source 1)",
+    "sources": [
+      {
+        "source_number": 1,
+        "chunk_id": "CLM2348023_chunk_004",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 4,
+        "cosine_distance": 0.2774585485458374
+      },
+      {
+        "source_number": 2,
+        "chunk_id": "CLM2348023_chunk_002",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 2,
+        "cosine_distance": 0.30165815353393555
+      },
+      {
+        "source_number": 3,
+        "chunk_id": "CLM2348023_chunk_003",
+        "claim_id": "CLM2348023",
+        "source_file": "CLM2348023.txt",
+        "chunk_index": 3,
+        "cosine_distance": 0.31718331575393677
+      }
+    ]
   }
 ]

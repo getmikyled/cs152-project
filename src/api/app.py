@@ -6,9 +6,9 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from main import main as run_full_pipeline
 from src.agents.document_tools import (
-    get_claim_by_id as fetch_claim_by_id,
-    load_claim_dataset,
-    normalize_claim_record
+    get_lecture_by_id,
+    load_lecture_dataset,
+    normalize_lecture_record
 )
 
 from src.agents.llm_agent import load_agent_audit_trail, run_llm_document_agent
@@ -18,7 +18,7 @@ from src.rag.qa_pipeline import run_rag_question
 
 app = FastAPI(
     title="AI Document Intelligence API",
-    description="Fast API layer for the PDF-to-ML-Ready data document intelligence project.",
+    description="FastAPI layer for asking questions about lecture slides and notes.",
     version="1.0.0"
 )
 
@@ -42,8 +42,8 @@ def get_output_file_status() -> dict:
     output_dir = settings.output_data_dir
     output_files = {
         "rag_answers": output_dir / "rag_answers.json",
-        "claim_records": output_dir / "claim_records.json",
-        "claim_dataset": output_dir / "claim_dataset.csv",
+        "lecture_records": output_dir / "lecture_records.json",
+        "lecture_dataset": output_dir / "lecture_dataset.csv",
         "data_quality_report": output_dir / "data_quality_report.json",
         "data_dictionary" : output_dir / "data_dictionary.csv",
         "processing_summary": output_dir / "processing_summary.json",
@@ -116,17 +116,17 @@ def ask_agent(request: AgentQuestionRequest) -> dict:
         user_request=request.question
     )
 
-# Get the claims
-@app.get("/claims")
-def get_claims() -> dict:
+# List extracted lecture records
+@app.get("/lectures")
+def get_lectures() -> dict:
     settings = load_settings()
-    dataframe = load_claim_dataset(settings=settings)
+    dataframe = load_lecture_dataset(settings=settings)
 
     if dataframe is None:
-        raise HTTPException(status_code=404, detail="claim_dataset.csv was not found")
+        raise HTTPException(status_code=404, detail="lecture_dataset.csv was not found")
 
     records = [
-        normalize_claim_record(record)
+        normalize_lecture_record(record)
         for record in dataframe.to_dict(orient="records")
     ]
 
@@ -135,14 +135,14 @@ def get_claims() -> dict:
         "records": records
     }
 
-# Get the claims with Id
-@app.get("/claims/{claim_id}")
-def get_claim(claim_id: str) -> dict:
+# Get one lecture record by document id
+@app.get("/lectures/{document_id}")
+def get_lecture(document_id: str) -> dict:
     settings = load_settings()
-    record = fetch_claim_by_id(settings=settings, claim_id=claim_id)
+    record = get_lecture_by_id(settings=settings, document_id=document_id)
 
     if isinstance(record, list):
-        detail = "Claim was not found."
+        detail = "Lecture was not found."
         if record and isinstance(record[0], dict) and record[0].get("error"):
             detail = str(record[0]["error"])
         raise HTTPException(status_code=404, detail=detail)

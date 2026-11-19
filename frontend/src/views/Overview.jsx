@@ -22,7 +22,7 @@ export default function Overview() {
 
   async function handleRun() {
     const confirmed = window.confirm(
-      "Run the full pipeline? This reads the PDFs, rebuilds outputs, and can call the model."
+      "Run the full pipeline? This reads lecture PDFs, rebuilds outputs, and can call the model."
     );
     if (!confirmed) {
       return;
@@ -50,7 +50,7 @@ export default function Overview() {
       <header className="page-header">
         <div>
           <h1>Pipeline</h1>
-          <p>Output files produced by the document intelligence pipeline.</p>
+          <p>Output files produced from lecture slides and notes.</p>
         </div>
         <button className="primary" type="button" onClick={handleRun} disabled={running}>
           {running ? "Running pipeline..." : "Run pipeline"}

@@ -56,12 +56,12 @@ export function askAgent(question) {
   });
 }
 
-export function getClaims() {
-  return apiRequest("/claims");
+export function getLectures() {
+  return apiRequest("/lectures");
 }
 
-export function getClaim(claimId) {
-  return apiRequest(`/claims/${encodeURIComponent(claimId)}`);
+export function getLecture(documentId) {
+  return apiRequest(`/lectures/${encodeURIComponent(documentId)}`);
 }
 
 export function getAuditTrail() {

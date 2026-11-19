@@ -14,8 +14,8 @@ def normalize_record_value(value):
         return None
     return value
 
-# Normalize one CSV claim record before returning it from an agent tool
-def normalize_claim_record(record: dict) -> dict:
+# Normalize one lecture CSV record before returning it from an agent tool
+def normalize_lecture_record(record: dict) -> dict:
     return {
         column_name: normalize_record_value(value)
         for column_name, value in record.items()
@@ -25,9 +25,9 @@ def normalize_claim_record(record: dict) -> dict:
 def load_json_file(file_path: Path) -> dict | list:
     return json.loads(file_path.read_text(encoding="utf-8"))
 
-# Load claim dataset
-def load_claim_dataset(settings: AppSettings) -> pd.DataFrame | None:
-    dataset_path = settings.output_data_dir / "claim_dataset.csv"
+# Load the lecture dataset
+def load_lecture_dataset(settings: AppSettings) -> pd.DataFrame | None:
+    dataset_path = settings.output_data_dir / "lecture_dataset.csv"
 
     if not dataset_path.exists():
         return None
@@ -52,27 +52,30 @@ def get_data_quality_status(settings: AppSettings) -> dict:
     
     return load_json_file(report_path)
 
-# Filter claim by status
-def filter_claims_by_status(settings: AppSettings, status: str) -> list[dict]:
-    dataframe = load_claim_dataset(settings=settings)
+# Filter lecture documents by slides, notes, or mixed
+def filter_documents_by_type(settings: AppSettings, document_type: str) -> list[dict]:
+    dataframe = load_lecture_dataset(settings=settings)
 
     if dataframe is None:
-        return [{"error": "claim_dataset.csv was not found"}]
-    
+        return [{"error": "lecture_dataset.csv was not found"}]
+
+    if "document_type" not in dataframe.columns:
+        return [{"error": "document_type column was not found"}]
+
     filtered = dataframe[
-        dataframe["claim_status"].astype(str).str.lower() == str.lower()
-        ]
+        dataframe["document_type"].astype(str).str.lower() == document_type.lower()
+    ]
     return [
-        normalize_claim_record(record)
+        normalize_lecture_record(record)
         for record in filtered.to_dict(orient="records")
     ]
 
-# Get Claim Fields
-def get_claim_fields(settings: AppSettings, fields: list[str]) -> list[dict]:
-    dataframe = load_claim_dataset(settings=settings)
+# Get selected lecture fields
+def get_lecture_fields(settings: AppSettings, fields: list[str]) -> list[dict]:
+    dataframe = load_lecture_dataset(settings=settings)
 
     if dataframe is None:
-        return [{"error": "claim_dataset.csv was not found"}]
+        return [{"error": "lecture_dataset.csv was not found"}]
 
     available_fields = set(dataframe.columns)
     selected_fields = [field for field in fields if field in available_fields]
@@ -80,46 +83,52 @@ def get_claim_fields(settings: AppSettings, fields: list[str]) -> list[dict]:
     if not selected_fields:
         return [
             {
-                "error": "No requested fields were found in claim_dataset.csv",
+                "error": "No requested fields were found in lecture_dataset.csv",
                 "available_fields": list(dataframe.columns)
             }
         ]
 
     return [
-        normalize_claim_record(record)
+        normalize_lecture_record(record)
         for record in dataframe[selected_fields].to_dict(orient="records")
     ]
 
-# Get Claim record by ID
-def get_claim_by_id(settings: AppSettings, claim_id: str) -> list[dict]:
-    dataframe = load_claim_dataset(settings=settings)
+# Get one lecture record by document id
+def get_lecture_by_id(settings: AppSettings, document_id: str) -> list[dict]:
+    dataframe = load_lecture_dataset(settings=settings)
     if dataframe is None:
-        return [{"error": "claim_dataset.csv was not found"}]
+        return [{"error": "lecture_dataset.csv was not found"}]
+
+    if "document_id" not in dataframe.columns:
+        return [{"error": "document_id column was not found"}]
 
     filtered = dataframe[
-        dataframe["claim_id"].str.lower() == claim_id.lower()
+        dataframe["document_id"].astype(str).str.lower() == document_id.lower()
     ]
 
     if filtered.empty:
-        return [{"error": f"No claim record found for claim_id={claim_id}"}]
+        return [{"error": f"No lecture record found for document_id={document_id}"}]
     
-    return normalize_claim_record(filtered.iloc[0].to_dict())
+    return normalize_lecture_record(filtered.iloc[0].to_dict())
         
-# Get claim record by Patient
-def get_claims_by_patient(settings: AppSettings, patient_name: str) -> list[dict]:
-    dataframe = load_claim_dataset(settings=settings)
+# Get lecture records for a course
+def get_documents_by_course(settings: AppSettings, course_code: str) -> list[dict]:
+    dataframe = load_lecture_dataset(settings=settings)
     if dataframe is None:
-        return [{"error": "claim_dataset.csv was not found"}]
+        return [{"error": "lecture_dataset.csv was not found"}]
+
+    if "course_code" not in dataframe.columns:
+        return [{"error": "course_code column was not found"}]
 
     filtered = dataframe[
-        dataframe["patient_name"].str.contains(patient_name, case=False, na=False)
+        dataframe["course_code"].astype(str).str.contains(course_code, case=False, na=False)
     ]
 
     if filtered.empty:
-        return [{"error": f"No claim records found for patient_name={patient_name}"}]
+        return [{"error": f"No lecture records found for course_code={course_code}"}]
 
     return [
-        normalize_claim_record(record)
+        normalize_lecture_record(record)
         for record in filtered.to_dict(orient="records")
     ]
 
@@ -147,7 +156,7 @@ def normalize_query_operator(operator: str) -> str:
     }
     return operator_map.get(operator, "equals")
 
-# Apply one validated filter rule to the claims dataframed
+# Apply one validated filter rule to the lecture dataset
 def apply_query_filter(dataframe: pd.DataFrame, filter_rule: dict) -> pd.DataFrame:
     column = filter_rule["column"]
     operator = normalize_query_operator(filter_rule.get("operator", "equals"))
@@ -189,17 +198,16 @@ def apply_query_filter(dataframe: pd.DataFrame, filter_rule: dict) -> pd.DataFra
 
     return dataframe[normalized_series == normalized_value]
 
-def query_claim_dataset(settings: AppSettings, query_plan: dict) -> dict:
+def query_lecture_dataset(settings: AppSettings, query_plan: dict) -> dict:
     """
-    Execute a validated dynamic query plan against the ML-ready claims CSV.
+    Execute a validated dynamic query plan against the lecture CSV.
 
-    This is the smarter structured-data tool: instead of one hardcoded function
-    per question, the LLM creates a query plan and Python safely applies it.
+    The model creates a query plan and Python applies it to lecture rows.
     """
-    dataframe = load_claim_dataset(settings=settings)
+    dataframe = load_lecture_dataset(settings=settings)
 
     if dataframe is None:
-        return {"error": "claim_dataset.csv was not found"}
+        return {"error": "lecture_dataset.csv was not found"}
 
     available_columns = list(dataframe.columns)
     guarded_query_plan = query_plan.copy()
@@ -239,7 +247,7 @@ def query_claim_dataset(settings: AppSettings, query_plan: dict) -> dict:
     filtered_dataframe = filtered_dataframe.head(limit)
 
     records = [
-        normalize_claim_record(record)
+        normalize_lecture_record(record)
         for record in filtered_dataframe[selected_columns].to_dict(orient="records")
     ]
 
@@ -250,11 +258,10 @@ def query_claim_dataset(settings: AppSettings, query_plan: dict) -> dict:
         "records": records,
     }
 
-def ask_claim_documents(settings: AppSettings, question: str) -> dict | None:
+def ask_lecture_documents(settings: AppSettings, question: str) -> dict | None:
     """
-    Ask a natural-language question against the claim documents.
+    Ask a natural-language question against the lecture slides and notes.
 
-    This tool delegates to the RAG question-answering pipeline built in the
-    previous module.
+    This tool delegates to the RAG question-answering pipeline.
     """
     return run_rag_question(settings=settings, question=question)

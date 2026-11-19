@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
-from src.config.settings import AppSettings, validate_openai_settings
+from src.config.settings import AppSettings, invoke_chat, response_text, validate_ollama_settings
+
+NO_CONTEXT_ANSWER = "No relevant document context was found for this question"
 from src.rag.vector_store import search_vector_store
 
 
@@ -48,7 +50,7 @@ def build_source_references(search_results: list[dict]) -> list[dict]:
             {
                 "source_number": index,
                 "chunk_id": result["chunk_id"],
-                "claim_id": metadata.get("claim_id"),
+                "document_id": metadata.get("document_id") or metadata.get("claim_id"),
                 "source_file": metadata.get("source_file"),
                 "chunk_index": metadata.get("chunk_index"),
                 "cosine_distance": result["distance"]
@@ -67,7 +69,7 @@ def build_context_from_results(search_results: list[dict]) -> str:
             "\n".join(
                 [
                     f"[Source {index}]",
-                    f"Claim ID: {metadata.get('claim_id')}",
+                    f"Document ID: {metadata.get('document_id') or metadata.get('claim_id')}",
                     f"Source file: {metadata.get('source_file')}",
                     f"Chunk index: {metadata.get('chunk_index')}",
                     "Text:",
@@ -92,7 +94,7 @@ def has_relevant_context(search_results: list[dict], max_distance: float) -> boo
 def build_no_context_response(question: str, search_results: list[dict]) -> dict:
     return {
         "question": question,
-        "answer": "No relevant document context was found for this question",
+        "answer": NO_CONTEXT_ANSWER,
         "sources": build_source_references(search_results)
     }
 
@@ -100,10 +102,11 @@ def build_no_context_response(question: str, search_results: list[dict]) -> dict
 # Build RAG prompt for grounded Q&A
 def build_rag_prompt(question: str, context: str) -> list[tuple[str, str]]:
     system_message = (
-        "You are a document intelligence assistant. Answer the user's question "
-        "using only the provided document context. If the answer is not present "
-        "in the context, say that the document context does not contain enough "
-        "information. Keep the answer concise and mention source numbers used."
+        "You are a study assistant for lecture slides and notes. Answer the user's "
+        "question using only the provided document context. Explain course concepts "
+        "in plain language. If the answer is not present in the context, say that "
+        "the document context does not contain enough information. Keep the answer "
+        "concise and mention source numbers used."
     )
     user_message = f"Question: {question}\n\nDocument context:\n{context}"
 
@@ -123,23 +126,17 @@ def answer_question_with_context(
         print("No retrieved chunks available for RAG answer generation.")
         return None
 
-    if not validate_openai_settings(settings):
-        print("OPENAI_API_KEY is not set. Skipping RAG answer generation.")
+    if not validate_ollama_settings(settings):
+        print("Ollama is not running. Skipping RAG answer generation.")
         return None
 
-    from langchain_openai import ChatOpenAI
     context = build_context_from_results(search_results)
     messages = build_rag_prompt(question=question, context=context)
-    chat_model = ChatOpenAI(
-        model=settings.chat_model,
-        api_key=settings.openai_api_key,
-        temperature=0
-    )
-    response = chat_model.invoke(messages)
+    response = invoke_chat(settings, messages)
 
     return {
         "question": question,
-        "answer": response.content,
+        "answer": response_text(response),
         "sources": build_source_references(search_results)
     }
 
@@ -157,8 +154,11 @@ def run_rag_question(
             question=question
         )
 
-        if cached_response:
+        if cached_response and cached_response.get("answer") != NO_CONTEXT_ANSWER:
             return cached_response
+
+        if cached_response:
+            print("Ignoring cached no-context answer and retrieving again.")
 
     search_results = search_vector_store(
         settings=settings,
@@ -200,7 +200,7 @@ def print_rag_answers(rag_response: dict | None) -> None:
             " - "
             f"Source {source['source_number']}: "
             f"{source['chunk_id']} "
-            f"(claim={source['claim_id']}), "
+            f"(document={source['document_id']}), "
             f"(chunk={source['chunk_index']}), "
             f"(distance={source['cosine_distance']})"
         )

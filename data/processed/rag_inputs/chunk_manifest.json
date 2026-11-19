@@ -1,0 +1,10 @@
+{
+  "total_chunks": 8,
+  "total_claims": 1,
+  "claim_ids": [
+    "CLM2348023"
+  ],
+  "chunk_counts_by_claim": {
+    "CLM2348023": 8
+  }
+}

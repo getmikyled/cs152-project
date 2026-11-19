@@ -10,7 +10,7 @@ class AppSettings:
     raw_data_dir: Path
     processed_data_dir: Path
     output_data_dir: Path
-    openai_api_key: str | None
+    ollama_base_url: str
     embedding_model: str
     chat_model: str
     retrieval_distance_threshold: float
@@ -25,14 +25,46 @@ def load_settings() -> AppSettings:
         raw_data_dir=project_root / "data" / "raw",
         processed_data_dir=project_root / "data" / "processed",
         output_data_dir=project_root / "data" / "output",
-        openai_api_key=os.getenv("OPENAI_API_KEY"),
-        embedding_model=os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),
-        chat_model=os.getenv("OPENAI_CHAT_MODEL", "gpt-4.1-mini"),
+        ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
+        embedding_model=os.getenv("OLLAMA_EMBEDDING_MODEL", "nomic-embed-text"),
+        chat_model=os.getenv("OLLAMA_CHAT_MODEL", "llama3.2:3b"),
         retrieval_distance_threshold=float(
             os.getenv("RETRIEVAL_DISTANCE_THRESHOLD", "1.25")
         )
     )
 
-# Validate Open AI Settings
-def validate_openai_settings(settings: AppSettings) -> bool:
-    return bool(settings.openai_api_key)
+def validate_ollama_settings(settings: AppSettings) -> bool:
+    import urllib.request
+
+    try:
+        with urllib.request.urlopen(settings.ollama_base_url, timeout=3) as response:
+            return response.status == 200
+    except Exception:
+        return False
+
+
+def create_chat_model(settings: AppSettings):
+    from langchain_ollama import ChatOllama
+
+    return ChatOllama(
+        model=settings.chat_model,
+        base_url=settings.ollama_base_url,
+        temperature=0,
+    )
+
+
+def invoke_chat(settings: AppSettings, messages):
+    return create_chat_model(settings).invoke(messages)
+
+
+def response_text(response) -> str:
+    content = response.content
+    if isinstance(content, list):
+        parts = []
+        for part in content:
+            if isinstance(part, dict):
+                parts.append(str(part.get("text", "")))
+            else:
+                parts.append(str(part))
+        return "".join(parts).strip()
+    return str(content).strip()

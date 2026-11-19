@@ -3,19 +3,26 @@ from pathlib import Path
 import re
 
 from src.agents.document_tools import (
-    ask_claim_documents,
-    filter_claims_by_status,
+    ask_lecture_documents,
+    filter_documents_by_type,
     get_data_quality_status,
     summarize_pipeline_outputs,
-    get_claim_by_id
+    get_lecture_by_id
 )
 
 from src.config.settings import AppSettings
 
-# Extract claim id
-def extract_claim_id(user_request: str) -> str | None:
-    match = re.search(r"CLM\d+", user_request, re.IGNORECASE)
-    return match.group(0).upper() if match else None
+# Extract a document id from a user request
+def extract_document_id(user_request: str) -> str | None:
+    document_match = re.search(r"CLM\d+", user_request, re.IGNORECASE)
+    if document_match:
+        return document_match.group(0).upper()
+
+    course = re.search(r"([A-Za-z]{2,5})\s*-?\s*(\d{2,4}[A-Za-z]?)", user_request)
+    if course:
+        return f"{course.group(1)}{course.group(2)}".upper()
+
+    return None
 
 # Detect agent intent. We are detecting which tool should handle which request
 def detect_agent_intent(user_request: str) -> str:
@@ -27,17 +34,14 @@ def detect_agent_intent(user_request: str) -> str:
     if "summary" in normalized_request or "processed" in normalized_request:
         return "pipeline_summary"
     
-    if "rejected" in normalized_request:
-        return "filter_rejected"
-    
-    if "pending" in normalized_request:
-        return "filter_pending"
-    
-    if "settled" in normalized_request:
-        return "filter_settled"
-   
-    if "claim id" in normalized_request or "claim_id" in normalized_request:
-        return "claim_record_by_id"
+    if "slide" in normalized_request:
+        return "filter_slides"
+
+    if "note" in normalized_request:
+        return "filter_notes"
+
+    if "course" in normalized_request or "document id" in normalized_request:
+        return "document_record_by_id"
     
     return "document_question"
 
@@ -53,40 +57,36 @@ def run_document_agent(settings: AppSettings, user_request: str) -> dict:
         result = summarize_pipeline_outputs(settings=settings)
         tool_name = "summarize_pipeline_outputs"
     
-    elif intent == "filter_rejected":
-        result = filter_claims_by_status(settings=settings, status="Rejected")
-        tool_name = "filter_claims_by_status"
+    elif intent == "filter_slides":
+        result = filter_documents_by_type(settings=settings, document_type="slides")
+        tool_name = "filter_documents_by_type"
 
-    elif intent == "filter_pending":
-        result = filter_claims_by_status(settings=settings, status="Pending")
-        tool_name = "filter_claims_by_status"
+    elif intent == "filter_notes":
+        result = filter_documents_by_type(settings=settings, document_type="notes")
+        tool_name = "filter_documents_by_type"
 
-    elif intent == "filter_settled":
-        result = filter_claims_by_status(settings=settings, status="Settled")
-        tool_name = "filter_claims_by_status"
-    
-    elif intent == "claim_record_by_id":
-        claim_id = extract_claim_id(user_request)
+    elif intent == "document_record_by_id":
+        document_id = extract_document_id(user_request)
 
-        if claim_id:
-            result = get_claim_by_id(
+        if document_id:
+            result = get_lecture_by_id(
                 settings=settings,
-                claim_id=claim_id
+                document_id=document_id
             )
-            tool_name = "get_claim_by_id"
+            tool_name = "get_lecture_by_id"
         else:
-            result = ask_claim_documents(
+            result = ask_lecture_documents(
                 settings=settings,
                 question=user_request
             )
-            tool_name = "ask_claim_documents"
+            tool_name = "ask_lecture_documents"
 
     else:
-        result = ask_claim_documents(
+        result = ask_lecture_documents(
             settings=settings,
             question=user_request
         )
-        tool_name = "ask_claim_documents"
+        tool_name = "ask_lecture_documents"
 
     return {
         "user_request": user_request,

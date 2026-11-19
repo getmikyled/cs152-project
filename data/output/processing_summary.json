@@ -1,15 +1,15 @@
 {
-  "total_claims_processed": 0,
-  "data_quality_passed": false,
-  "ml_ready": false,
-  "valid_records": 0,
+  "total_claims_processed": 1,
+  "data_quality_passed": true,
+  "ml_ready": true,
+  "valid_records": 1,
   "invalid_records": 0,
   "output_files": {
     "rag_answers": "C:\\Users\\mikin\\Documents\\GitHub\\cs152-project\\data\\output\\rag_answers.json",
     "claim_schema": "C:\\Users\\mikin\\Documents\\GitHub\\cs152-project\\data\\output\\claim_schema.json",
-    "claim_records": null,
-    "claim_dataset": null,
+    "lecture_records": "C:\\Users\\mikin\\Documents\\GitHub\\cs152-project\\data\\output\\lecture_records.json",
+    "lecture_dataset": "C:\\Users\\mikin\\Documents\\GitHub\\cs152-project\\data\\output\\lecture_dataset.csv",
     "data_quality_report": "C:\\Users\\mikin\\Documents\\GitHub\\cs152-project\\data\\output\\data_quality_report.json",
-    "data_dictionary": null
+    "data_dictionary": "C:\\Users\\mikin\\Documents\\GitHub\\cs152-project\\data\\output\\data_dictionary.csv"
   }
 }

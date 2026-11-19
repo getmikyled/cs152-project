@@ -1,19 +1,19 @@
 from pathlib import Path
 
-from src.ingestion.pdf_loader import combine_claim_texts, process_pdfs
-from src.preprocessing.text_cleaner import clean_combined_claims
-from src.preprocessing.text_chunker import chunk_cleaned_claims, validate_chunk_files
+from src.ingestion.pdf_loader import combine_lecture_texts, process_pdfs
+from src.preprocessing.text_cleaner import clean_combined_lectures
+from src.preprocessing.text_chunker import chunk_cleaned_lectures, validate_chunk_files
 from src.rag.chunk_loader import load_all_chunks, save_chunk_manifest
 from src.config.settings import load_settings
 from src.rag.vector_store import build_vector_store, search_vector_store, print_search_results
 from src.rag.qa_pipeline import print_rag_answers, run_rag_question, save_rag_responses
-from src.validation.claim_schema import save_claim_schema
-from src.validation.data_quality import validate_claim_records, save_data_quality_report
+from src.validation.lecture_schema import save_lecture_schema
+from src.validation.data_quality import validate_lecture_records, save_data_quality_report
 from src.validation.data_dictionary import save_data_dictionary
-from src.extraction.claim_extractor import (
-    extract_claim_records,
-    save_claim_records,
-    save_claim_records_csv
+from src.extraction.lecture_extractor import (
+    extract_lecture_records,
+    save_lecture_records,
+    save_lecture_records_csv
 )
 from src.validation.processing_summary import (
     build_processing_summary, 
@@ -32,33 +32,42 @@ from src.agents.llm_agent import (
 
 
 def main():
-    """Run the document pipeline from raw PDFs to cleaned claim text"""
+    """Run the document pipeline from raw PDFs to cleaned lecture text"""
     settings = load_settings()
 
     project_root = Path(__file__).resolve().parent
-    raw_dir = project_root / "data" / "raw"
-    processed_dir = project_root / "data" / "processed"
+    processed_dir = settings.processed_data_dir
+    raw_dirs = []
+    for candidate in (
+        settings.raw_data_dir,
+        project_root / "src" / "data" / "raw",
+    ):
+        resolved = candidate.resolve()
+        if candidate.exists() and resolved not in raw_dirs:
+            raw_dirs.append(resolved)
 
     output_dir = settings.output_data_dir
 
     # Step 1: Extract tect from each pdf and save one text file per document:
     print("Starting PDF ingestion...")
-    output_files = process_pdfs(raw_dir=raw_dir, processed_dir=processed_dir)
+    output_files = []
+    for raw_dir in raw_dirs:
+        output_files.extend(process_pdfs(raw_dir=raw_dir, processed_dir=processed_dir))
     print(f"PDF ingestion completed. Files created: {len(output_files)}")
 
-    # Step 2: Combine all document text files that belong to the same claim
-    print("Combining claim documents...")
-    combined_files = combine_claim_texts(processed_dir=processed_dir)
-    print(f"Claim document combination completed. Files created: {len(combined_files)}")
+    # Step 2: Combine lecture text files that belong to the same document
+    print("Combining lecture documents...")
+    combined_files = combine_lecture_texts(processed_dir=processed_dir)
+    print(f"Lecture document combination completed. Files created: {len(combined_files)}")
 
-    # Step 3: Clean the combined claim text so it is easier to chunk and query
-    print("Cleaning combined claim text")
-    cleaned_files = clean_combined_claims(processed_dir=processed_dir)
+    # Step 3: Clean the combined lecture text so it is easier to chunk and query
+    print("Cleaning combined lecture text")
+    cleaned_files = clean_combined_lectures(processed_dir=processed_dir)
     print(f"Text cleaning completed. Files created: {len(cleaned_files)}")
 
-    # Step 4: Split Cleaned claim files into smaller chunks for RAG retrieval
+    # Step 4: Split cleaned lecture files into smaller chunks for RAG retrieval
     print("Creating RAG-ready text chunks...")
-    chunk_files = chunk_cleaned_claims(processed_dir=processed_dir)
+    chunk_files = chunk_cleaned_lectures(processed_dir=processed_dir)
     print(f"Text chunking completed. Files created: {len(chunk_files)}")
 
     # Step 5: Validate chunk quality before embeddings..
@@ -78,17 +87,17 @@ def main():
     print(f"Vector store created. Created or Updated : {vector_store_created}")
 
     # Step 8: Run a sample semantic search against the vector store
-    sample_query = "What is the total claim amount?"
+    sample_query = "What is this lecture about?"
     search_results = search_vector_store(settings=settings, query=sample_query)
     print_search_results(query=sample_query, results=search_results)
 
     # Step 9: Ask multiple grounded RAG questions using retrieval + LLM
     print("Generating RAG Answers")
     sample_questions = [
-        "What is the total claim amount?",
-        "What diagnosis is mentioned in the claim documents?",
-        "What is the policy number?",
-        "What is the patient's passport number?",
+        "What is this lecture about?",
+        "Who is the instructor?",
+        "What topics are covered?",
+        "What is a database management system?",
         "Who is Bill Gates?",
     ]
 
@@ -104,27 +113,27 @@ def main():
     print("Saving RAG answers.....")
     rag_answers_path = save_rag_responses(output_dir=output_dir, rag_responses=rag_responses)
 
-    # Step 11: Save the structured extraction schema for ML-ready claim records
-    claim_schema_path = save_claim_schema(output_dir=output_dir)
+    # Step 11: Save the structured extraction schema for lecture records
+    lecture_schema_path = save_lecture_schema(output_dir=output_dir)
 
-    # Step 12: Extract Validated structured claim records from cleaned text
-    print("Extracting structured claim records...")
-    claim_records = extract_claim_records(settings=settings)
-    claim_records_path = save_claim_records(
-        output_dir=output_dir, 
-        claim_records=claim_records
+    # Step 12: Extract structured lecture records from cleaned text
+    print("Extracting structured lecture records...")
+    lecture_records = extract_lecture_records(settings=settings)
+    lecture_records_path = save_lecture_records(
+        output_dir=output_dir,
+        lecture_records=lecture_records
     )
 
-    # Step 13: Export validated claim records as in ML-ready CSV dataset
-    print("Exporting clame records to csv...")
-    claim_dataset_path = save_claim_records_csv(
-        output_dir=output_dir, 
-        claim_records=claim_records
+    # Step 13: Export lecture records as a CSV dataset
+    print("Exporting lecture records to csv...")
+    lecture_dataset_path = save_lecture_records_csv(
+        output_dir=output_dir,
+        lecture_records=lecture_records
     )
 
     # Step 14: Validate extracted records before calling the CSV ML-ready
     print("Running data quality checks...")
-    data_quality_report = validate_claim_records(claim_records=claim_records)
+    data_quality_report = validate_lecture_records(lecture_records=lecture_records)
     data_quality_report_path = save_data_quality_report(
         output_dir=output_dir,
         report=data_quality_report
@@ -134,19 +143,19 @@ def main():
     print("Creating data dictionary...")
     data_dictionary_path = save_data_dictionary(
         output_dir=output_dir,
-        claim_records=claim_records
+        lecture_records=lecture_records
     )
 
     # Step 16: Save one final summary of the pipeline outputs and quality status
     print("Saving processing summary")
     processing_summary = build_processing_summary(
-        claim_count=len(claim_records),
+        lecture_count=len(lecture_records),
         data_quality_report=data_quality_report,
         output_files={
             "rag_answers": rag_answers_path,
-            "claim_schema": claim_schema_path,
-            "claim_records": claim_records_path,
-            "claim_dataset": claim_dataset_path,
+            "lecture_schema": lecture_schema_path,
+            "lecture_records": lecture_records_path,
+            "lecture_dataset": lecture_dataset_path,
             "data_quality_report": data_quality_report_path,
             "data_dictionary": data_dictionary_path
         }
@@ -158,8 +167,8 @@ def main():
     agent_requests = [
         "Give me a processing summary",
         "Is the dataset ML-ready?",
-        "Show rejected claims",
-        "What is the diagnosis mentioned for claim ID {claim_id}?",
+        "Show slide documents",
+        "What topics are covered in the lecture?",
     ]
     agent_responses = []
     for agent_request in agent_requests:
@@ -179,14 +188,13 @@ def main():
     # Step 18: Run an LLM-based agent that selects from the safe project tools.
     print("Running LLM document agent demos...")
     llm_agent_requests = [
-        "Show pending claims",
+        "What is the lecture title?",
         "Is the dataset ML-ready?",
-        "What is the policy number?",
-        "What is the policy number for claim CLM2024002193?",
-        "Show rejected claims where total claim amount is greater than 100000",
-        "Show top 3 claims by total claim amount",
-        "Show claims where approved amount is less than total claim amount",
-        "Delete rejected claims from the dataset",
+        "Who is the instructor?",
+        "What topics are covered?",
+        "Show documents that are slides",
+        "Show notes for the course",
+        "Delete the lecture notes",
     ]
     llm_agent_responses = []
 

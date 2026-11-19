@@ -1,12 +1,37 @@
 [
   {
-    "user_request": "What is the diagnosis mentioned for claim ID {claim_id}?",
-    "intent": "claim_record_by_id",
+    "user_request": "What topics are covered in the lecture?",
+    "intent": "document_question",
     "tool_used": "ask_claim_documents",
     "result": {
-      "question": "What is the diagnosis mentioned for claim ID {claim_id}?",
-      "answer": "No relevant document context was found for this question",
-      "sources": []
+      "question": "What topics are covered in the lecture?",
+      "answer": "The lecture topics covered in the provided document context are:\n\n1. Introduction to Database Management Systems (DBMS)\n2. The Growing Role of Database Systems\n3. High-level Overview of Relational Database Management Systems (RDBMS)\n\nThese topics are introduced in the lecture notes, which cover the core components of RDBMS, including Data Definition Language (DDL), Data Manipulation Language (DML), Query Processing, Transaction Processing, Storage and Buffer Management.\n\nSource numbers used:\n\n* [Source 1]: CLM2348023, Chunk index: 8\n* [Source 2]: CLM2348023, Chunk index: 1\n* [Source 3]: CLM2348023, Chunk index: 4",
+      "sources": [
+        {
+          "source_number": 1,
+          "chunk_id": "CLM2348023_chunk_008",
+          "claim_id": "CLM2348023",
+          "source_file": "CLM2348023.txt",
+          "chunk_index": 8,
+          "cosine_distance": 0.5105976462364197
+        },
+        {
+          "source_number": 2,
+          "chunk_id": "CLM2348023_chunk_001",
+          "claim_id": "CLM2348023",
+          "source_file": "CLM2348023.txt",
+          "chunk_index": 1,
+          "cosine_distance": 0.5294511914253235
+        },
+        {
+          "source_number": 3,
+          "chunk_id": "CLM2348023_chunk_004",
+          "claim_id": "CLM2348023",
+          "source_file": "CLM2348023.txt",
+          "chunk_index": 4,
+          "cosine_distance": 0.5502026081085205
+        }
+      ]
     }
   }
 ]
