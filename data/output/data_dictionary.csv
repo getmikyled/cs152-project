@@ -1,5 +1,5 @@
 column_name,data_type,required,description,example
-document_id,str,True,Id derived from the lecture file name,CLM2348023
+document_id,str,False,Id derived from the lecture file name,CLM2348023
 document_type,str,False,"slides, notes, or mixed",slides
 course_code,str,False,Course code such as CS157A,CS 157A
 course_title,str,False,Name of the course,Introduction to Database Management Systems

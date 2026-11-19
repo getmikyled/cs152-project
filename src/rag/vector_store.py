@@ -103,6 +103,27 @@ def build_vector_store(settings: AppSettings, chunks: list[dict]) -> bool:
     print(f"Vector store updated with {len(ids)} chunks.")
     return True
 
+def delete_document_vectors(settings: AppSettings, document_id: str) -> None:
+    collection = create_chroma_collection(
+        settings.processed_data_dir,
+        settings.embedding_model,
+    )
+    stored = collection.get(include=["metadatas"])
+    ids = stored.get("ids") or []
+    metadatas = stored.get("metadatas") or []
+    remove_ids = []
+
+    for chunk_id, metadata in zip(ids, metadatas):
+        metadata = metadata or {}
+        stored_id = metadata.get("document_id") or metadata.get("claim_id")
+        if stored_id == document_id or str(chunk_id).startswith(f"{document_id}_chunk_"):
+            remove_ids.append(chunk_id)
+
+    if remove_ids:
+        collection.delete(ids=remove_ids)
+        print(f"Removed {len(remove_ids)} vector chunks for {document_id}.")
+
+
 # Searching Vector Store
 def search_vector_store(
     settings: AppSettings,

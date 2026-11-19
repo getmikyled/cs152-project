@@ -14,10 +14,6 @@ from src.config.settings import AppSettings
 
 # Extract a document id from a user request
 def extract_document_id(user_request: str) -> str | None:
-    document_match = re.search(r"CLM\d+", user_request, re.IGNORECASE)
-    if document_match:
-        return document_match.group(0).upper()
-
     course = re.search(r"([A-Za-z]{2,5})\s*-?\s*(\d{2,4}[A-Za-z]?)", user_request)
     if course:
         return f"{course.group(1)}{course.group(2)}".upper()

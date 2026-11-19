@@ -3,7 +3,6 @@ from pathlib import Path
 from src.validation.lecture_schema import LectureRecord
 
 REQUIRED_FIELDS = [
-    "document_id",
     "lecture_title",
     "topics",
 ]

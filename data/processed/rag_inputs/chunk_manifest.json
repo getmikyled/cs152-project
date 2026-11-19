@@ -1,10 +1,12 @@
 {
-  "total_chunks": 8,
-  "total_claims": 1,
-  "claim_ids": [
-    "CLM2348023"
+  "total_chunks": 22,
+  "total_lectures": 2,
+  "document_ids": [
+    "CLM2348023",
+    "CS160_L11"
   ],
-  "chunk_counts_by_claim": {
-    "CLM2348023": 8
+  "chunk_counts_by_document": {
+    "CLM2348023": 8,
+    "CS160_L11": 14
   }
 }

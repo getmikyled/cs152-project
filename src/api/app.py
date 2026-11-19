@@ -1,10 +1,12 @@
 from pathlib import Path
 import json
+import threading
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from main import main as run_full_pipeline
+from main import run_document_pipeline
 from src.agents.document_tools import (
     get_lecture_by_id,
     load_lecture_dataset,
@@ -14,7 +16,14 @@ from src.agents.document_tools import (
 from src.agents.llm_agent import load_agent_audit_trail, run_llm_document_agent
 from src.api.schemas import AgentQuestionRequest, PipelineRunResponse, RagQuestionRequest
 from src.config.settings import load_settings
+from src.api.documents import (
+    delete_uploaded_pdf,
+    list_lecture_documents,
+    save_uploaded_pdf,
+)
 from src.rag.qa_pipeline import run_rag_question
+
+pipeline_lock = threading.Lock()
 
 app = FastAPI(
     title="AI Document Intelligence API",
@@ -115,6 +124,64 @@ def ask_agent(request: AgentQuestionRequest) -> dict:
         settings=settings,
         user_request=request.question
     )
+
+def _run_locked_pipeline() -> None:
+    if not pipeline_lock.acquire(blocking=False):
+        raise HTTPException(status_code=409, detail="A document is already being processed.")
+    try:
+        run_document_pipeline(include_sample_questions=False)
+    except Exception as ex:
+        raise HTTPException(status_code=500, detail=str(ex)) from ex
+    finally:
+        pipeline_lock.release()
+
+
+@app.get("/documents")
+def get_documents() -> dict:
+    settings = load_settings()
+    documents = list_lecture_documents(settings)
+    return {
+        "document_count": len(documents),
+        "documents": documents,
+    }
+
+
+@app.post("/documents")
+async def upload_document(file: UploadFile = File(...)) -> dict:
+    settings = load_settings()
+    content = await file.read()
+    if not content:
+        raise HTTPException(status_code=400, detail="The PDF file is empty.")
+    try:
+        saved = save_uploaded_pdf(settings, file.filename or "", content)
+    except ValueError as ex:
+        raise HTTPException(status_code=400, detail=str(ex)) from ex
+
+    _run_locked_pipeline()
+    return {
+        "success": True,
+        "message": f"Added {saved['name']} and ran the document pipeline.",
+        "document": saved,
+    }
+
+
+@app.delete("/documents/{filename}")
+def delete_document(filename: str) -> dict:
+    settings = load_settings()
+    try:
+        deleted = delete_uploaded_pdf(settings, filename)
+    except ValueError as ex:
+        raise HTTPException(status_code=400, detail=str(ex)) from ex
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Document was not found.") from None
+
+    _run_locked_pipeline()
+    return {
+        "success": True,
+        "message": f"Deleted {deleted['name']} and updated the document pipeline.",
+        "document": deleted,
+    }
+
 
 # List extracted lecture records
 @app.get("/lectures")

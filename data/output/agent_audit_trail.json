@@ -878,5 +878,65 @@
     "row_count": 1,
     "final_answer": "Here are the slide documents:\n\n1. Document ID: CLM2348023\n   Lecture Title: Introduction to Databases\n   Topics: Web applications and online shopping, Product searches on Amazon and eBay, Web search engines such as Google, Data mining and analytics, Scientific and medical databases, Social media platforms\n\nNo other matching records were found.",
     "errors": []
+  },
+  {
+    "request_id": "e1e48627-8da7-458a-bb94-0da044f62f98",
+    "timestamp": "2026-11-19T02:51:47.365712+00:00",
+    "user_request": "What is on the CS 152 Test 2 Test?",
+    "safety_status": "allowed",
+    "tool_used": "query_lecture_dataset",
+    "query_plan": {
+      "select": [
+        "document_id",
+        "lecture_title",
+        "topics"
+      ],
+      "filters": [
+        {
+          "column": "document_type",
+          "operator": "equals",
+          "value": "slides",
+          "value_column": null
+        }
+      ],
+      "sort_by": "course_code",
+      "sort_order": "asc",
+      "limit": 10
+    },
+    "row_count": 1,
+    "final_answer": "Based on the query_lecture_dataset tool, I found information about Test 2 for CS 152.\n\nUnfortunately, no matching records were found for \"CS 152 Test 2 Test\". The available data only includes a single record for a lecture titled \"Introduction to Databases\" with document ID \"CLM2348023\".",
+    "errors": []
+  },
+  {
+    "request_id": "eafc9564-0756-4700-8ee4-c1b7bb5352ee",
+    "timestamp": "2026-11-19T02:52:10.491016+00:00",
+    "user_request": "What is on the CS 152 Test 2?",
+    "safety_status": "allowed",
+    "tool_used": "query_lecture_dataset",
+    "query_plan": {
+      "select": [
+        "lecture_title"
+      ],
+      "filters": [
+        {
+          "column": "course_code",
+          "operator": "equals",
+          "value": "CS 152",
+          "value_column": null
+        },
+        {
+          "column": "document_type",
+          "operator": "equals",
+          "value": "slides",
+          "value_column": null
+        }
+      ],
+      "sort_by": "document_id",
+      "sort_order": "asc",
+      "limit": 10
+    },
+    "row_count": 0,
+    "final_answer": "No matching records were found for the query \"CS 152 Test 2\".",
+    "errors": []
   }
 ]

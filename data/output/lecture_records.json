@@ -8,5 +8,15 @@
     "instructor": "Tahereh Arabghalizi, PhD (She, Her)",
     "topics": "Web applications and online shopping, Product searches on Amazon and eBay, Web search engines such as Google, Data mining and analytics, Scientific and medical databases, Social media platforms",
     "key_points": "A DBMS is software designed to store, manage, and retrieve data efficiently. It ensures data integrity, security, and efficient access. Advantages of DBMS: Data Independence, Data Integrity and Security, Concurrent Access, and Transaction Management"
+  },
+  {
+    "document_id": "CS160_L11",
+    "document_type": "slides",
+    "course_code": "CS160",
+    "course_title": "Software Engineering",
+    "lecture_title": "DevOps Security",
+    "instructor": "Dominic Abucejo",
+    "topics": "DevOps, Security, Automation, Infrastructure as Code, Configuration Management, Security Management, Operational Security, Session Hijacking, Denial-of-Service Attacks, Authentication, Brute Force Attacks, Federated Identity, Mobile Device Authentication",
+    "key_points": "The importance of automation in DevOps, the role of security in software development, the benefits of infrastructure as code, the need for configuration management, the importance of operational security, the risks of session hijacking, the impact of denial-of-service attacks, the importance of authentication, the risks of brute force attacks, the benefits of federated identity, and the importance of mobile device authentication."
   }
 ]

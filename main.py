@@ -31,8 +31,8 @@ from src.agents.llm_agent import (
 )
 
 
-def main():
-    """Run the document pipeline from raw PDFs to cleaned lecture text"""
+def run_document_pipeline(include_sample_questions: bool = True):
+    """Process lecture PDFs through retrieval and structured records."""
     settings = load_settings()
 
     project_root = Path(__file__).resolve().parent
@@ -86,32 +86,15 @@ def main():
     vector_store_created = build_vector_store(settings=settings, chunks=chunks)
     print(f"Vector store created. Created or Updated : {vector_store_created}")
 
-    # Step 8: Run a sample semantic search against the vector store
-    sample_query = "What is this lecture about?"
-    search_results = search_vector_store(settings=settings, query=sample_query)
-    print_search_results(query=sample_query, results=search_results)
+    rag_answers_path = output_dir / "rag_answers.json"
+    if not rag_answers_path.exists():
+        rag_answers_path = None
 
-    # Step 9: Ask multiple grounded RAG questions using retrieval + LLM
-    print("Generating RAG Answers")
-    sample_questions = [
-        "What is this lecture about?",
-        "Who is the instructor?",
-        "What topics are covered?",
-        "What is a database management system?",
-        "Who is Bill Gates?",
-    ]
-
-    rag_responses = []
-    for question in sample_questions:
-        rag_answer = run_rag_question(settings=settings, question=question)
-        print_rag_answers(rag_response=rag_answer)
-
-        if rag_answer:
-            rag_responses.append(rag_answer)
-
-    # Step 10: Save RAG answers to cache
-    print("Saving RAG answers.....")
-    rag_answers_path = save_rag_responses(output_dir=output_dir, rag_responses=rag_responses)
+    if include_sample_questions:
+        rag_answers_path = _run_sample_questions(
+            settings=settings,
+            output_dir=output_dir,
+        )
 
     # Step 11: Save the structured extraction schema for lecture records
     lecture_schema_path = save_lecture_schema(output_dir=output_dir)
@@ -162,7 +145,39 @@ def main():
     )
     save_processing_summary(output_dir=output_dir, summary=processing_summary)
 
-    # Step 17: Run a simple agentic workflow over the generated art
+
+def _run_sample_questions(settings, output_dir: Path):
+    sample_query = "What is this lecture about?"
+    search_results = search_vector_store(settings=settings, query=sample_query)
+    print_search_results(query=sample_query, results=search_results)
+
+    print("Generating RAG Answers")
+    sample_questions = [
+        "What is this lecture about?",
+        "Who is the instructor?",
+        "What topics are covered?",
+        "What is a database management system?",
+        "Who is Bill Gates?",
+    ]
+
+    rag_responses = []
+    for question in sample_questions:
+        rag_answer = run_rag_question(settings=settings, question=question)
+        print_rag_answers(rag_response=rag_answer)
+
+        if rag_answer:
+            rag_responses.append(rag_answer)
+
+    print("Saving RAG answers.....")
+    return save_rag_responses(output_dir=output_dir, rag_responses=rag_responses)
+
+
+def main():
+    """Run the document pipeline, then the course agent demos."""
+    run_document_pipeline(include_sample_questions=True)
+    settings = load_settings()
+    output_dir = settings.output_data_dir
+
     print("Running simple document agent demos...")
     agent_requests = [
         "Give me a processing summary",

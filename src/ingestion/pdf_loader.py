@@ -33,10 +33,6 @@ def extract_document_id(pdf_path: Path) -> str:
     together. Other filenames keep a readable id derived from the file name.
     """
     stem = pdf_path.stem
-    document_match = re.search(r"CLM\d+", stem, re.IGNORECASE)
-    if document_match:
-        return document_match.group(0).upper()
-
     course = re.search(r"([A-Za-z]{2,5})\s*-?\s*(\d{2,4}[A-Za-z]?)", stem)
     lecture = re.search(
         r"(?:lecture|lec|week|unit|chapter|ch)[\s_-]*(\d+)",
@@ -47,9 +43,6 @@ def extract_document_id(pdf_path: Path) -> str:
     if course and lecture:
         course_code = f"{course.group(1)}{course.group(2)}".upper()
         return f"{course_code}_L{int(lecture.group(1)):02d}"
-
-    if course:
-        return f"{course.group(1)}{course.group(2)}".upper()
 
     cleaned = re.sub(r"[^A-Za-z0-9]+", "_", stem).strip("_")
     return cleaned.upper() or "UNKNOWN_DOCUMENT"

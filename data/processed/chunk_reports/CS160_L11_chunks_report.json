@@ -1,0 +1,10 @@
+{
+  "chunk_count": 14,
+  "min_chunk_length": 380,
+  "max_chunk_length": 1000,
+  "avg_chunk_length": 955.43,
+  "missing_metadata_count": 0,
+  "empty_text_count": 0,
+  "is_valid": true,
+  "chunk_file": "CS160_L11_chunks.json"
+}

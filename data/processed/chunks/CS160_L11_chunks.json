@@ -1,0 +1,114 @@
+[
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_001",
+    "chunk_index": 1,
+    "source_file": "CS160_L11.txt",
+    "text": "DOCUMENT ID: CS160_L11\nDOCUMENT TYPE: unknown\n\n================================================================================\nDOCUMENT: CS160_Week_11_DevOps_Security\n================================================================================\n1 ---\nCS 160 Software\nEngineering\nInstructor: Dominic Abucejo\nFall 2026\nSCI 311\n\n2 ---\nNotes\nSprint #3\nEnds next week\nSprint #2 Report Due\n\n3 ---\nAgenda\n\u2022\nDevOps / Security\n\u2022\nHomework Assignment # (Chapter 9)\n\n4 ---\nDevOps Automation\n\"Everything that can be should be\nautomated\" is a fundamental principle\nof DevOps.\n\u2022\nAutomation information is encoded\nin scripts\n\u2022\nSystem models that can be\nchecked, reviewed, versioned, and\nstored in the project repository.\n\n5 ---\nStaged Environment\nAfter initial integration testing, a staged test\nenvironment is created.\n\u2022 This is a replica of the actual production\nenvironment in which the system will run.\n\u2022 The system acceptance tests, which include\nfunctionality, load, and performance tests, are\nthen run to",
+    "text_length": 999
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_002",
+    "chunk_index": 2,
+    "source_file": "CS160_L11.txt",
+    "text": "on\nenvironment in which the system will run.\n\u2022 The system acceptance tests, which include\nfunctionality, load, and performance tests, are\nthen run to check that the software works as\nexpected.\n\n6 ---\nBenefits of continuous deployment\nREDUCED COSTS\nFASTER PROBLEM\nSOLVING\nFASTER CUSTOMER\nFEEDBACK\nA/B TESTING\n\n7 ---\nReasons not wanting to deploy every\nsoftware change to customers\nIncomplete features\navailable\nSoftware that is\ncontinually changing\ncan be bothersome\nSynchronize\nreleases of your\nsoftware with known\nbusiness cycles.\n\n8 ---\nInfrastructure as code\nIn an enterprise environment, there are\nusually many different physical or virtual\nservers (web servers, database servers,\nfile servers, etc.) that do different things.\n\u2022 These have different configurations\nand run different software packages.\n\u2022 Some may have to be updated when\nnew versions of software become\navailable; others may have to be kept\nstable because legacy software\ndepends on older versions of installed\nsoftware.\n\n9 ---\nIn",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_003",
+    "chunk_index": 3,
+    "source_file": "CS160_L11.txt",
+    "text": "ons of software become\navailable; others may have to be kept\nstable because legacy software\ndepends on older versions of installed\nsoftware.\n\n9 ---\nInfrastructure\nas code\nThe idea of infrastructure as code\nwas proposed as a way to\naddress this problem.\n\u2022 Rather than manually updating\nthe software on a company's\nservers, the process can be\nautomated using a model of the\ninfrastructure written in a\nmachine-processable\nlanguage.\n\n10 ---\nConfiguration\nManagement\n(CM)\nConfiguration management (CM) tools, such as\nPuppet and Chef, can automatically install\nsoftware and services on servers according to the\ninfrastructure definition.\n\u2022\nThe CM tool accesses a master copy of the\nsoftware to be installed and pushes this to the\nservers being provisioned.\n\u2022\nWhen changes have to be made, the\ninfrastructure model is updated and the CM\ntool makes the change to all servers.\n\n11 ---\nInfrastructure\nas Code\n\n12 ---\nProblems\nSolved by\nCMs\nDefining your infrastructure as\ncode and using a configuration\nmanage",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_004",
+    "chunk_index": 4,
+    "source_file": "CS160_L11.txt",
+    "text": "ge to all servers.\n\n11 ---\nInfrastructure\nas Code\n\n12 ---\nProblems\nSolved by\nCMs\nDefining your infrastructure as\ncode and using a configuration\nmanagement system solve two\nkey problems of continuous\ndeployment:\n\u2022 Your testing environment must be\nexactly the same as your deployment\nenvironment.\n\u2022 When you change a service, you have to\nbe able to roll that change out to all of\nyour servers quickly and reliably.\n\n13 ---\nCharacteristics\nof infrastructure\nas code\nVisibility\nRead, discussed, understood,\nand reviewed by the whole\nDevOps team.\nReproducibility\nInstallation tasks will always\nbe run in the same sequence\nso that the same environment\nis always created.\nReliability\nAutomating the process avoids\nthese mistakes.\nRecovery\nInfrastructure model can be\nversioned and stored in acode\nmanagement system.\n\n14 ---\nSecurity and Privacy\n\n15 ---\nAbout Security\nSecurity should be the highest priority in your\ndevelopment\n\u2022 Don't allow compromise of systems\n\u2022 Don't allow compromise of data\n\u2022 Don't al",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_005",
+    "chunk_index": 5,
+    "source_file": "CS160_L11.txt",
+    "text": "t Security\nSecurity should be the highest priority in your\ndevelopment\n\u2022 Don't allow compromise of systems\n\u2022 Don't allow compromise of data\n\u2022 Don't allow compromise of user/customer\ninformation\nEspecially with government projects:\nYou will be asked what you are doing about\nsecuring your systems and the data that it deals\nwith!\n\n16 ---\nSecurity\nDependencies\nSecurity is a system-wide problem.\nApplication software is:\n\u2022\nDependent on an execution platform\nthat includes an operating system, a web\nserver, a language run-time system, and\na database.\n\u2022\nDependent on frameworks and code\ngeneration tools to reuse software that\nothers have developed.\n\n17 ---\nTypes of Security\nThreats\nA few categories of possible threats\n\n18 ---\nInfrastructure\nAttacks\nAttacks may target any level in this\nstack.\n\n19 ---\nSecurity\nManagement\nAreas of focus to having better\nsecurity Management:\n\u2022 Authentication and authorization\n\u2022 Ensure proper procedures for authorization\n\u2022 System infrastructure management\n\u2022 System co",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_006",
+    "chunk_index": 6,
+    "source_file": "CS160_L11.txt",
+    "text": "er\nsecurity Management:\n\u2022 Authentication and authorization\n\u2022 Ensure proper procedures for authorization\n\u2022 System infrastructure management\n\u2022 System configuration should be up to date,\nsecurity patches are applied\n\u2022 Attack monitoring\n\u2022 Constant monitoring of unauthorized\naccess or use of information\n\u2022 Backup\n\u2022 Saving data before losing it\n\n20 ---\nOperational\nsecurity\nOperational security\nfocuses on helping users\nto maintain security.\nAttacks on users are very\ncommon.\n\u2022 The aim of the attacker is to\ntrick users into disclosing their\ncredentials or accessing a\nwebsite that includes malware\nsuch as a key-logging system.\nTo maintain operational\nsecurity, you need\nprocedures and practices\nthat advise users how to\nuse your system securely\nand regular reminders to\nusers of these procedures.\n\n21 ---\nManaging operational security\nFeatures that help users manage operational security\nand deal with potential security problems.\nExample of some features:\nAuto-logout\nUser command logging\nMultifactor a",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_007",
+    "chunk_index": 7,
+    "source_file": "CS160_L11.txt",
+    "text": "users manage operational security\nand deal with potential security problems.\nExample of some features:\nAuto-logout\nUser command logging\nMultifactor authentication\n\n22 ---\nAttacks and\ndefenses\n\u2022 The targets of the attacks on a computer system may\nbe the system provider or the users of the system.\n\u2022 Kinds of attacks:\n\u2022 D.O.S.\n\u2022 Data theft\nA fundamental requirement for most attacks is for\nattackers to be able to authenticate themselves to your\nsystem.\n\n23 ---\nBasic Attack Requirement\nUsually involves stealing\nthe credentials of a\nlegitimate user.\nThe most common way of\ndoing this is to use social\nengineering techniques\nwhere users click on an\napparently legitimate link\nin an email.\n\n24 ---\nA Typical Client & Server Communication\nsource: https://medium.com/@techzette2/introduction-to-web-client-server-communication-8aa62e594569\n\n25 ---\nSome details of what really happens\n\u2022\nThe browser goes to DNS and finds the real address of\nthe requested server (shop).\n\u2022\nThe browser sends the HTTP reque",
+    "text_length": 999
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_008",
+    "chunk_index": 8,
+    "source_file": "CS160_L11.txt",
+    "text": "details of what really happens\n\u2022\nThe browser goes to DNS and finds the real address of\nthe requested server (shop).\n\u2022\nThe browser sends the HTTP request message (language\nunderstandable by client and server), asking for a copy of\nthe webpage to the client (i.e., going to the shop and\nordering the goods by saying hello).\n\u2022\nIf the server understands the client's message, the server\nsends the response to the client with a \"200 OK\"\nmessage and then starts sending the website's files to\nthe browser (the shop gives you your goods, and you bring\nthem home)\n\u2022\nOnce the browser receives the data, it assembles into a\nwebpage and displays the page(i.e., goods arrive at your\ndoor) :)\n\u2022 source: https://medium.com/@tec\nhzette2/introduction-to-web-client-\nserver-communication-\n8aa62e594569\n\n26 ---\nCross-site Scripting\nattacks\nIt's another form of injection attack. An\nattacker adds malicious Javascript code\nto a web page that is returned from a\nserver to a client, and this script is\nexecuted when the p",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_009",
+    "chunk_index": 9,
+    "source_file": "CS160_L11.txt",
+    "text": "on attack. An\nattacker adds malicious Javascript code\nto a web page that is returned from a\nserver to a client, and this script is\nexecuted when the page is displayed in\nthe user's browser.\n\u2022 Steal customer info\n\u2022 Redirect customer to a different site\n\u2022 Cookies stolen during input of\ncustomer information\n\n27 ---\nHalting\nmalicious\ncode from\nrunning\nThere are a few ways to\nensure that malicious code\ndoes not get executed, and\nto do that, software has to:\n\u2022 Validate the inputs\n\u2022 Check inputs from the DB\n\u2022 Use encoding mechanism (i.e.\nencode in HTML) to specify that the\ninput information is data only\n\n28 ---\nSession\nhijacking\nattacks\nA session is a time period during which the\nuser's authentication is valid.\nWith the time duration:\nNo need to re-authenticate for subsequent\nsystem interactions.\nWhen the user logs out of a system, the\nsession gets is closed.\nThe session can be closed when a session\n\"time out\" occurs\n\n29 ---\nSession hijacking attacks continued\nDuring authentication with a\nweb",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_010",
+    "chunk_index": 10,
+    "source_file": "CS160_L11.txt",
+    "text": "ets is closed.\nThe session can be closed when a session\n\"time out\" occurs\n\n29 ---\nSession hijacking attacks continued\nDuring authentication with a\nweb server application, a\ntoken is typically required. The\ntoken is usually a session\ncookie sent by the server. The\ncookie is used for keeping\ntrack of user activities.\nSession hijacking is a type of\nattack where an attacker\nacquires a valid session\ncookie and uses it to\nimpersonate a legitimate user.\nCookies are small files of information that a web server generates and sends to a web browser. Web\nbrowsers store the cookies they receive for a predetermined period of time, or for the length of a user's\nsession on a website.\n\n30 ---\nAbout session hijacking\n\u2022Cross-site scripting attacks\n\u2022Traffic monitoring\n\u2022Active session hijacking\n\u2022Passive session hijacking\nSession\nhijacking\ncan\nhappen\nvia:\n\n31 ---\nReducing session hijacking\nThere are a couple of ways to reduce session hijacking attempts.\nUse traffic encryption\nMulti-factor authentication\nUs",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_011",
+    "chunk_index": 11,
+    "source_file": "CS160_L11.txt",
+    "text": "---\nReducing session hijacking\nThere are a couple of ways to reduce session hijacking attempts.\nUse traffic encryption\nMulti-factor authentication\nUse short session timeouts\n\n32 ---\nDenial-of-service attacks\nIn a denial-of-service (DOS) attacks, a system becomes unavailable\nto use.\nReasons why attackers do this:\n\u2022 Disagreement about company policies\n\u2022 Demand payment\n\n33 ---\nDistributed\ndenial-of-\nservice\n(DDOS)\nThese are the most common of DOS\nattacks.\nInvolves other hijacked distributed\nservers sending lots of requests to a\nweb server\nWith so many requests, normal\nusers just can't get access to the\nwebsite\n\n34 ---\nOther DOS\ntypes\nLock out attempts using\nIDs\nTo reduce the chances of\nbeing locked out:\n\u2022 Enable a temporary lockout\n\u2022 Enforce IP tracking based on\nlocation\n\n35 ---\nBrute force attacks\nBrute force attacks are login attempts to a web\napplication where the attacker has part of the\nlogin information such as the login ID.\nAttackers can do the following when logging on\nto a syste",
+    "text_length": 999
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_012",
+    "chunk_index": 12,
+    "source_file": "CS160_L11.txt",
+    "text": "a web\napplication where the attacker has part of the\nlogin information such as the login ID.\nAttackers can do the following when logging on\nto a system:\n\u2022 Try different passwords\n\u2022 Use some password generator\n\u2022 Use a password from a common list of\npasswords\n\u2022 Use words from a dictionary\n\n36 ---\nAuthentication\nAuthentication is a way to validate that a user of\na system is a registered user.\nTypes of authentication approaches:\n\u2022 Knowledge i.e. password\n\u2022 Possession i.e. a device used to authenticate\n\u2022 Attribute i.e. an retina eye scan\nMulti-authentication is a common way of\nvalidating a valid user.\n\n37 ---\nWeaknesses of password-\nbased authentication\nThe following are ways of creating weak\npassword authentication:\n1.\nPasswords not secured\n2.\nPhishing attacks\n3.\nReusing old passwords\n4.\nForgetting about old passwords\n\n38 ---\nAuthentication Usage\nUser authentication systems are:\n\u2022\nExpensive\n\u2022\nTakes lots of time to implement correctly\nThink about:\n\u2022\nDesigning an application with authenticat",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_013",
+    "chunk_index": 13,
+    "source_file": "CS160_L11.txt",
+    "text": "sage\nUser authentication systems are:\n\u2022\nExpensive\n\u2022\nTakes lots of time to implement correctly\nThink about:\n\u2022\nDesigning an application with authentication as a service, so that validation of\ncredentials can be integrated easily such as integrating with a federated identity\nsystem.\n\u2022\nUse programming languages such as Java which does a deal of security validation.\n\n39 ---\nFederated identity\nA scenario where an external service is used for authentication.\nAdvantages:\n\u2022 Have a single set of credentials that are stored by a trusted identity\nservice.\n\u2022 A known service that confirms your identity to the authenticating\nservice.\n\u2022 No need to keep track of different user IDs and passwords\n\n40 ---\nMobile device authentication\nCompanies offer a cloud-based product that\noffer users a mobile app to access their\nservice.\nTo use such authentication, you typically\ninstall an authentication token on the mobile\ndevice. When the app starts, the token is sent\nto the service provider to identify the user of",
+    "text_length": 999
+  },
+  {
+    "document_id": "CS160_L11",
+    "chunk_id": "CS160_L11_chunk_014",
+    "chunk_index": 14,
+    "source_file": "CS160_L11.txt",
+    "text": "ypically\ninstall an authentication token on the mobile\ndevice. When the app starts, the token is sent\nto the service provider to identify the user of\nthe device. Users register through the app\nvendor's website and create an account\nwhere they define their authentication\ncredentials. When they install the app, users\nauthenticate themselves using these\nauthentication credentials.",
+    "text_length": 380
+  }
+]

@@ -30,12 +30,8 @@ export async function apiRequest(path, options = {}) {
   return data;
 }
 
-export function getPipelineStatus() {
-  return apiRequest("/pipeline/status");
-}
-
-export function runPipeline() {
-  return apiRequest("/pipeline/run", { method: "POST" });
+export function getApiHome() {
+  return apiRequest("/");
 }
 
 export function askRag(question, topK, useCache) {
@@ -56,12 +52,29 @@ export function askAgent(question) {
   });
 }
 
-export function getLectures() {
-  return apiRequest("/lectures");
+export function getDocuments() {
+  return apiRequest("/documents");
 }
 
-export function getLecture(documentId) {
-  return apiRequest(`/lectures/${encodeURIComponent(documentId)}`);
+export async function uploadDocument(file) {
+  const body = new FormData();
+  body.append("file", file);
+  const response = await fetch(`${API_BASE}/documents`, {
+    method: "POST",
+    body,
+  });
+  const text = await response.text();
+  const data = text ? JSON.parse(text) : null;
+  if (!response.ok) {
+    throw new Error(errorMessage(data, response.statusText));
+  }
+  return data;
+}
+
+export function deleteDocument(filename) {
+  return apiRequest(`/documents/${encodeURIComponent(filename)}`, {
+    method: "DELETE",
+  });
 }
 
 export function getAuditTrail() {

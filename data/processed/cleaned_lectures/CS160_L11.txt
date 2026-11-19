@@ -1,0 +1,491 @@
+DOCUMENT ID: CS160_L11
+DOCUMENT TYPE: unknown
+
+================================================================================
+DOCUMENT: CS160_Week_11_DevOps_Security
+================================================================================
+1 ---
+CS 160 Software
+Engineering
+Instructor: Dominic Abucejo
+Fall 2026
+SCI 311
+
+2 ---
+Notes
+Sprint #3
+Ends next week
+Sprint #2 Report Due
+
+3 ---
+Agenda
+•
+DevOps / Security
+•
+Homework Assignment # (Chapter 9)
+
+4 ---
+DevOps Automation
+"Everything that can be should be
+automated" is a fundamental principle
+of DevOps.
+•
+Automation information is encoded
+in scripts
+•
+System models that can be
+checked, reviewed, versioned, and
+stored in the project repository.
+
+5 ---
+Staged Environment
+After initial integration testing, a staged test
+environment is created.
+• This is a replica of the actual production
+environment in which the system will run.
+• The system acceptance tests, which include
+functionality, load, and performance tests, are
+then run to check that the software works as
+expected.
+
+6 ---
+Benefits of continuous deployment
+REDUCED COSTS
+FASTER PROBLEM
+SOLVING
+FASTER CUSTOMER
+FEEDBACK
+A/B TESTING
+
+7 ---
+Reasons not wanting to deploy every
+software change to customers
+Incomplete features
+available
+Software that is
+continually changing
+can be bothersome
+Synchronize
+releases of your
+software with known
+business cycles.
+
+8 ---
+Infrastructure as code
+In an enterprise environment, there are
+usually many different physical or virtual
+servers (web servers, database servers,
+file servers, etc.) that do different things.
+• These have different configurations
+and run different software packages.
+• Some may have to be updated when
+new versions of software become
+available; others may have to be kept
+stable because legacy software
+depends on older versions of installed
+software.
+
+9 ---
+Infrastructure
+as code
+The idea of infrastructure as code
+was proposed as a way to
+address this problem.
+• Rather than manually updating
+the software on a company's
+servers, the process can be
+automated using a model of the
+infrastructure written in a
+machine-processable
+language.
+
+10 ---
+Configuration
+Management
+(CM)
+Configuration management (CM) tools, such as
+Puppet and Chef, can automatically install
+software and services on servers according to the
+infrastructure definition.
+•
+The CM tool accesses a master copy of the
+software to be installed and pushes this to the
+servers being provisioned.
+•
+When changes have to be made, the
+infrastructure model is updated and the CM
+tool makes the change to all servers.
+
+11 ---
+Infrastructure
+as Code
+
+12 ---
+Problems
+Solved by
+CMs
+Defining your infrastructure as
+code and using a configuration
+management system solve two
+key problems of continuous
+deployment:
+• Your testing environment must be
+exactly the same as your deployment
+environment.
+• When you change a service, you have to
+be able to roll that change out to all of
+your servers quickly and reliably.
+
+13 ---
+Characteristics
+of infrastructure
+as code
+Visibility
+Read, discussed, understood,
+and reviewed by the whole
+DevOps team.
+Reproducibility
+Installation tasks will always
+be run in the same sequence
+so that the same environment
+is always created.
+Reliability
+Automating the process avoids
+these mistakes.
+Recovery
+Infrastructure model can be
+versioned and stored in acode
+management system.
+
+14 ---
+Security and Privacy
+
+15 ---
+About Security
+Security should be the highest priority in your
+development
+• Don't allow compromise of systems
+• Don't allow compromise of data
+• Don't allow compromise of user/customer
+information
+Especially with government projects:
+You will be asked what you are doing about
+securing your systems and the data that it deals
+with!
+
+16 ---
+Security
+Dependencies
+Security is a system-wide problem.
+Application software is:
+•
+Dependent on an execution platform
+that includes an operating system, a web
+server, a language run-time system, and
+a database.
+•
+Dependent on frameworks and code
+generation tools to reuse software that
+others have developed.
+
+17 ---
+Types of Security
+Threats
+A few categories of possible threats
+
+18 ---
+Infrastructure
+Attacks
+Attacks may target any level in this
+stack.
+
+19 ---
+Security
+Management
+Areas of focus to having better
+security Management:
+• Authentication and authorization
+• Ensure proper procedures for authorization
+• System infrastructure management
+• System configuration should be up to date,
+security patches are applied
+• Attack monitoring
+• Constant monitoring of unauthorized
+access or use of information
+• Backup
+• Saving data before losing it
+
+20 ---
+Operational
+security
+Operational security
+focuses on helping users
+to maintain security.
+Attacks on users are very
+common.
+• The aim of the attacker is to
+trick users into disclosing their
+credentials or accessing a
+website that includes malware
+such as a key-logging system.
+To maintain operational
+security, you need
+procedures and practices
+that advise users how to
+use your system securely
+and regular reminders to
+users of these procedures.
+
+21 ---
+Managing operational security
+Features that help users manage operational security
+and deal with potential security problems.
+Example of some features:
+Auto-logout
+User command logging
+Multifactor authentication
+
+22 ---
+Attacks and
+defenses
+• The targets of the attacks on a computer system may
+be the system provider or the users of the system.
+• Kinds of attacks:
+• D.O.S.
+• Data theft
+A fundamental requirement for most attacks is for
+attackers to be able to authenticate themselves to your
+system.
+
+23 ---
+Basic Attack Requirement
+Usually involves stealing
+the credentials of a
+legitimate user.
+The most common way of
+doing this is to use social
+engineering techniques
+where users click on an
+apparently legitimate link
+in an email.
+
+24 ---
+A Typical Client & Server Communication
+source: https://medium.com/@techzette2/introduction-to-web-client-server-communication-8aa62e594569
+
+25 ---
+Some details of what really happens
+•
+The browser goes to DNS and finds the real address of
+the requested server (shop).
+•
+The browser sends the HTTP request message (language
+understandable by client and server), asking for a copy of
+the webpage to the client (i.e., going to the shop and
+ordering the goods by saying hello).
+•
+If the server understands the client's message, the server
+sends the response to the client with a "200 OK"
+message and then starts sending the website's files to
+the browser (the shop gives you your goods, and you bring
+them home)
+•
+Once the browser receives the data, it assembles into a
+webpage and displays the page(i.e., goods arrive at your
+door) :)
+• source: https://medium.com/@tec
+hzette2/introduction-to-web-client-
+server-communication-
+8aa62e594569
+
+26 ---
+Cross-site Scripting
+attacks
+It's another form of injection attack. An
+attacker adds malicious Javascript code
+to a web page that is returned from a
+server to a client, and this script is
+executed when the page is displayed in
+the user's browser.
+• Steal customer info
+• Redirect customer to a different site
+• Cookies stolen during input of
+customer information
+
+27 ---
+Halting
+malicious
+code from
+running
+There are a few ways to
+ensure that malicious code
+does not get executed, and
+to do that, software has to:
+• Validate the inputs
+• Check inputs from the DB
+• Use encoding mechanism (i.e.
+encode in HTML) to specify that the
+input information is data only
+
+28 ---
+Session
+hijacking
+attacks
+A session is a time period during which the
+user's authentication is valid.
+With the time duration:
+No need to re-authenticate for subsequent
+system interactions.
+When the user logs out of a system, the
+session gets is closed.
+The session can be closed when a session
+"time out" occurs
+
+29 ---
+Session hijacking attacks continued
+During authentication with a
+web server application, a
+token is typically required. The
+token is usually a session
+cookie sent by the server. The
+cookie is used for keeping
+track of user activities.
+Session hijacking is a type of
+attack where an attacker
+acquires a valid session
+cookie and uses it to
+impersonate a legitimate user.
+Cookies are small files of information that a web server generates and sends to a web browser. Web
+browsers store the cookies they receive for a predetermined period of time, or for the length of a user's
+session on a website.
+
+30 ---
+About session hijacking
+•Cross-site scripting attacks
+•Traffic monitoring
+•Active session hijacking
+•Passive session hijacking
+Session
+hijacking
+can
+happen
+via:
+
+31 ---
+Reducing session hijacking
+There are a couple of ways to reduce session hijacking attempts.
+Use traffic encryption
+Multi-factor authentication
+Use short session timeouts
+
+32 ---
+Denial-of-service attacks
+In a denial-of-service (DOS) attacks, a system becomes unavailable
+to use.
+Reasons why attackers do this:
+• Disagreement about company policies
+• Demand payment
+
+33 ---
+Distributed
+denial-of-
+service
+(DDOS)
+These are the most common of DOS
+attacks.
+Involves other hijacked distributed
+servers sending lots of requests to a
+web server
+With so many requests, normal
+users just can't get access to the
+website
+
+34 ---
+Other DOS
+types
+Lock out attempts using
+IDs
+To reduce the chances of
+being locked out:
+• Enable a temporary lockout
+• Enforce IP tracking based on
+location
+
+35 ---
+Brute force attacks
+Brute force attacks are login attempts to a web
+application where the attacker has part of the
+login information such as the login ID.
+Attackers can do the following when logging on
+to a system:
+• Try different passwords
+• Use some password generator
+• Use a password from a common list of
+passwords
+• Use words from a dictionary
+
+36 ---
+Authentication
+Authentication is a way to validate that a user of
+a system is a registered user.
+Types of authentication approaches:
+• Knowledge i.e. password
+• Possession i.e. a device used to authenticate
+• Attribute i.e. an retina eye scan
+Multi-authentication is a common way of
+validating a valid user.
+
+37 ---
+Weaknesses of password-
+based authentication
+The following are ways of creating weak
+password authentication:
+1.
+Passwords not secured
+2.
+Phishing attacks
+3.
+Reusing old passwords
+4.
+Forgetting about old passwords
+
+38 ---
+Authentication Usage
+User authentication systems are:
+•
+Expensive
+•
+Takes lots of time to implement correctly
+Think about:
+•
+Designing an application with authentication as a service, so that validation of
+credentials can be integrated easily such as integrating with a federated identity
+system.
+•
+Use programming languages such as Java which does a deal of security validation.
+
+39 ---
+Federated identity
+A scenario where an external service is used for authentication.
+Advantages:
+• Have a single set of credentials that are stored by a trusted identity
+service.
+• A known service that confirms your identity to the authenticating
+service.
+• No need to keep track of different user IDs and passwords
+
+40 ---
+Mobile device authentication
+Companies offer a cloud-based product that
+offer users a mobile app to access their
+service.
+To use such authentication, you typically
+install an authentication token on the mobile
+device. When the app starts, the token is sent
+to the service provider to identify the user of
+the device. Users register through the app
+vendor's website and create an account
+where they define their authentication
+credentials. When they install the app, users
+authenticate themselves using these
+authentication credentials.

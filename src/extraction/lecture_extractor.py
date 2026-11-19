@@ -36,7 +36,6 @@ def build_extraction_prompt(lecture_text: str) -> list[tuple[str, str]]:
     )
     user_message = f"""
     Extract the following fields from lecture slides or notes:
-    - document_id
     - document_type
     - course_code
     - course_title
@@ -70,7 +69,10 @@ def parse_json_response(response_text: str) -> dict:
     elif cleaned_text.startswith("```"):
         cleaned_text = cleaned_text.removeprefix("```").removesuffix("```")
 
-    payload = json.loads(cleaned_text.strip())
+    start = cleaned_text.find("{")
+    if start == -1:
+        raise ValueError("The model did not return a lecture record.")
+    payload, _ = json.JSONDecoder().raw_decode(cleaned_text[start:])
     for field_name in ("topics", "key_points"):
         value = payload.get(field_name)
         if isinstance(value, list):
@@ -136,11 +138,7 @@ def extract_lecture_records(settings: AppSettings) -> list[LectureRecord]:
     return lecture_records
 
 # Save extracted lecture records into JSON
-def save_lecture_records(output_dir: Path, lecture_records: list[LectureRecord]) -> Path | None:
-    if not lecture_records:
-        print("No lecture records available to save.")
-        return None
-
+def save_lecture_records(output_dir: Path, lecture_records: list[LectureRecord]) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = get_lecture_records_path(output_dir)
     records = [record.model_dump() for record in lecture_records]
@@ -152,15 +150,12 @@ def save_lecture_records(output_dir: Path, lecture_records: list[LectureRecord])
 def save_lecture_records_csv(
         output_dir: Path,
         lecture_records: list[LectureRecord]
-) -> Path | None:
-    if not lecture_records:
-        print("No lecture records available to save for CSV export.")
-        return None
-
+) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "lecture_dataset.csv"
     records = [record.model_dump() for record in lecture_records]
-    dataframe = pd.DataFrame(records)
+    columns = list(LectureRecord.model_fields)
+    dataframe = pd.DataFrame(records, columns=columns)
     dataframe.to_csv(output_path, index=False)
 
     print(f"Lecture dataset CSV saved to: {output_path}")
