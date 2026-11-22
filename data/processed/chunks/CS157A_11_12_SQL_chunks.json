@@ -1,0 +1,122 @@
+[
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_001",
+    "chunk_index": 1,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "DOCUMENT ID: CS157A_11_12_SQL\nDOCUMENT TYPE: unknown\n\n================================================================================\nDOCUMENT: CS157A_11_12_sql\n================================================================================\n1 ---\nCS 157A\nIntroduction to Database\nManagement Systems\nLecturer: Tahereh Arabghalizi, PhD (She, Her)\nDepartment of Computer Science\n\n2 ---\nSQL Overview and SELECT\n\n3 ---\nReview: A Relation is a Table\nname\nWinterbrew\nBud Lite\nmanf\nPete's\nAnheuser-Busch\nBeers\nAttributes\n(column\nheaders)\nTuples\n(rows)\nRelation\nname\n\n4 ---\nReview: From E/R Diagrams to\nRelations\n\u25a0Entity set \u2192 relation.\n\u25a1Attributes \u2192 attributes.\n\u25a0Relationships \u2192 relations whose attributes are only:\n\u25a1The keys of the connected entity sets.\n\u25a1Attributes of the relationship itself.\n\n5 ---\nReview: Core Relational Algebra\n\u25a0Union, intersection, and difference:\n\u25a1 Usual set operations, but both operands must\nhave the same relation schema.\n\u25a0Selection: picking certain rows.\n\u25a0Projection: picking",
+    "text_length": 999
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_002",
+    "chunk_index": 2,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "and difference:\n\u25a1 Usual set operations, but both operands must\nhave the same relation schema.\n\u25a0Selection: picking certain rows.\n\u25a0Projection: picking certain columns.\n\u25a0Products and Joins: compositions of\nrelations.\n\u25a0Renaming of relations and attributes.\n\n6 ---\nDefine Schemas - DDL\n\n7 ---\nDatabase Schemas in SQL\n\u25a0Structured Query Language (SQL)\n\u25a0SQL is primarily a query language, for\ngetting information from a database.\n\u25a0But SQL also includes a data-definition\ncomponent for describing database\nschemas.\n\n8 ---\nSQL Statements\nDML\n(Data Manipulation Language)\nSELECT\nINSERT\nUPDATE\nDELETE\nDDL\n(Data Definition Language)\nCREATE\nALTER\nDROP\nDCL and Transaction Control\nGRANT\nREVOKE\nCOMMIT\nROLLBACK\n\n9 ---\nCreating (Declaring) a Relation\n\u25a0Simplest form is:\nCREATE TABLE <name> (\n<list of elements>\n);\n\u25a0To delete a relation:\nDROP TABLE <name>;\n\n10 ---\nExample: Create Table\nCREATE TABLE Sells (\nbar\nbeer\nprice\nCHAR(20),\nVARCHAR(20),\nREAL\n);\n\n11 ---\nCreate Table (Contd.)\n\u25a0Modifying Relation schemas:\n\u25a1ALT",
+    "text_length": 999
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_003",
+    "chunk_index": 3,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "ample: Create Table\nCREATE TABLE Sells (\nbar\nbeer\nprice\nCHAR(20),\nVARCHAR(20),\nREAL\n);\n\n11 ---\nCreate Table (Contd.)\n\u25a0Modifying Relation schemas:\n\u25a1ALTER TABLE <name> ADD phone CHAR(16);\n\u25a1ALTER TABLE <name> DROP phone;\n\u25a0Default values:\n\u25a1Title CHAR(100) DEFAULT 'UNKNOWN'\n\u25a1ALTER TABLE <name> ADD phone CHAR(16) DEFAULT 'unlisted'\n\u25a0NULL vs NOT NULL:\n\u25a1NULL = unknown / missing / not provided(not the same as 0 or empty string).\n\u25a1\nphone CHAR(16) NULL\n\u25a1NOT NULL = every row must have a value in that column.\n\u25a1\ntitle CHAR(100) NOT NULL DEFAULT 'UNKNOWN'\n\n12 ---\nDeclaring Keys\n\u25a0An attribute or list of attributes may be declared\nPRIMARY KEY or UNIQUE.\n\u25a0Either says that no two tuples of the relation may\nagree in all the attribute(s) on the list.\n\n13 ---\nPRIMARY KEY vs. UNIQUE\n1.\nThere can be only one PRIMARY KEY for a\nrelation, but several UNIQUE attributes.\n2.\nNo attribute of a PRIMARY KEY can ever be NULL\nin any tuple. But attributes declared UNIQUE may\nhave NULL's, and there may be several tuples w",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_004",
+    "chunk_index": 4,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "tes.\n2.\nNo attribute of a PRIMARY KEY can ever be NULL\nin any tuple. But attributes declared UNIQUE may\nhave NULL's, and there may be several tuples with\nNULL.\n\u2022\nA primary key is automatically NOT NULL and\nUNIQUE.\n\n14 ---\nDeclaring Single-Attribute Keys\n\u25a0Place PRIMARY KEY or UNIQUE after\nthe type in the declaration of the attribute.\n\u25a0Example:\nCREATE TABLE Students (\nstudent_id\nname\nemail\nINT PRIMARY KEY,\nVARCHAR(100),\nVARCHAR(100) UNIQUE\n);\n\n15 ---\nExample: Multi-attribute Key\n\u25a0The bar and beer together are the key for Sells:\nSells (\nCHAR(20),\nVARCHAR(20),\nREAL,\nCREATE TABLE\nbar\nbeer\nprice\nPRIMARY KEY (bar, beer)\n);\n\n16 ---\nExample\nEnrollment(\nenrollment_id INT PRIMARY KEY,\nstudent_email VARCHAR(100) UNIQUE,\nstudent_phone VARCHAR(20) UNIQUE,\nstudent_id INT NOT NULL,\ncourse_id INT NOT NULL,\nsemester VARCHAR(20) NOT NULL,\nUNIQUE (student_id, course_id, semester)\nCREATE TABLE\n);\n\n17 ---\nSQL Query\n\n18 ---\nSQL Query\n\u25a0SQL is a very-high-level language:\n\u25a1\nSay \"what to do\" rather than \"how to",
+    "text_length": 999
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_005",
+    "chunk_index": 5,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": ", course_id, semester)\nCREATE TABLE\n);\n\n17 ---\nSQL Query\n\n18 ---\nSQL Query\n\u25a0SQL is a very-high-level language:\n\u25a1\nSay \"what to do\" rather than \"how to do it.\"\n\u25a1\nAvoid a lot of data-manipulation details needed in\nprocedural languages like C++ or Java.\n\u25a0Database management system figures out \"best\"\nway to execute query:\n\u25a1\nCalled \"query optimization.\"\n\n19 ---\nSelect-From-Where Statements\nSELECT desired attributes\nFROM\none or more tables\nWHERE condition about tuples of the tables\n\n20 ---\nOur Running Example\n\u25a0Most of our SQL queries will be based\non the following database schema:\n\u25a1\nUnderline indicates key attributes.\nBeers(name, manf)\nBars(name, addr, license)\nDrinkers(name, addr, phone)\nLikes(drinker, beer)\nSells(bar, beer, price)\n\n21 ---\nExample\n\u25a0Using Beers(name, manf), what beers are\nmade by Anheuser-Busch?\nSELECT\nFROM\nWHERE\nname\nBeers\nmanf = 'Anheuser-Busch';\n\n22 ---\nResult of Query\nname\nBud\nBud Lite\nMichelob\n. . .\nThe answer is a relation with a single\nattribute, name, and tuples with",
+    "text_length": 999
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_006",
+    "chunk_index": 6,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "= 'Anheuser-Busch';\n\n22 ---\nResult of Query\nname\nBud\nBud Lite\nMichelob\n. . .\nThe answer is a relation with a single\nattribute, name, and tuples with the name of\neach beer by Anheuser-Busch, such as Bud.\n\n23 ---\nMeaning of Single-Relation Query\n\u25a0Begin with the relation in the FROM clause.\n\u25a0Apply the selection (\u03c3C) indicated by the\nWHERE clause.\n\u25a0Apply the extended projection (\u03c0L) indicated by the\nSELECT clause.\n\n24 ---\nOperational Semantics\nname\nmanf\nBud\nAnheuser-Busch\nInclude t.name\nin the result, if so\nCheck if\nAnheuser-Busch\nTuple-variable t\nloops over all\ntuples\n\n25 ---\nYour Turn!\n\u25a0Write an SQL query to retrieve the names\nand GPAs of all Computer Science (CS)\nstudents from the Students table.\n\n26 ---\n\"*\" In SELECT clauses\n\u25a0* in the SELECT clause stands for \"all\nattributes of the relation(s).\"\n\u25a0Example: Using Beers(name, manf):\nSELECT *\nFROM Beers\nWHERE manf = 'Anheuser-Busch';\n\n27 ---\nResult of Query:\nname\nmanf\nBud\nBud Lite\nMichelob\n. . .\nAnheuser-Busch\nAnheuser-Busch\nAnheuser-Busc",
+    "text_length": 999
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_007",
+    "chunk_index": 7,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "*\nFROM Beers\nWHERE manf = 'Anheuser-Busch';\n\n27 ---\nResult of Query:\nname\nmanf\nBud\nBud Lite\nMichelob\n. . .\nAnheuser-Busch\nAnheuser-Busch\nAnheuser-Busch\n. . .\nNow, the result has each of the attributes\nof Beers.\n\n28 ---\nRenaming Attributes\n\u25a0If you want the result to have different\nattribute names, use \"AS <new name>\" to\nrename an attribute.\n\u25a0Example: Using Beers(name, manf):\nSELECT\nFROM\nWHERE\nname\nBeers\nmanf\nAS beer, manf\n= 'Anheuser-Busch';\n\n29 ---\nResult of Query:\nbeer\nmanf\nBud\nBud Lite\nMichelob\n. . .\nAnheuser-Busch\nAnheuser-Busch\nAnheuser-Busch\n. . .\n\n30 ---\nExpressions in SELECT Clauses\n\u25a0Any valid expression can be included in a\nSELECT clause.\n\u27a2\ne.g., constants, arithmetic expressions,\nstring expressions, functions, etc.\n\u25a0Example: Using Sells(bar, beer, price):\nprice*114 AS priceInYen\nSells;\nFROM\nSELECT bar, beer,\n\n31 ---\nResult of Query\nbar\nbeer\npriceInYen\nJoe's\nBud\n285\nSue's\nMiller\n342\n\u2026\n\u2026\n\u2026\n\n32 ---\nExample: Constants as Expressions\n\u25a0Using Likes(drinker, beer):\nSELECT drinker,\n'li",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_008",
+    "chunk_index": 8,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "ry\nbar\nbeer\npriceInYen\nJoe's\nBud\n285\nSue's\nMiller\n342\n\u2026\n\u2026\n\u2026\n\n32 ---\nExample: Constants as Expressions\n\u25a0Using Likes(drinker, beer):\nSELECT drinker,\n'likes Bud' AS whoLikesBud\nLikes\nFROM\nWHERE\nbeer = 'Bud';\nAttribute value\nAttribute name\n\n33 ---\nResult of Query\ndrinker\nwhoLikesBud\nSally\nFred\n\u2026\nlikes Bud\nlikes Bud\n\u2026\n\n34 ---\nYour Turn!\nWrite a query on this table that:\n\u2022 Select only students with GPA above 3.5.\n\u2022 Displays their GPA increased by 0.1 as adjusted_gpa\n\u2022 Adds a constant column with the text 'Active' as status\n\n35 ---\nQuestions?\n\n36 ---\nSQL Query\n\n37 ---\nComplex Conditions in WHERE Clause\n\u25a0Boolean operators AND, OR, NOT\n\u25a0Comparisons =, <>, <, >, <=, >=\n\u25a0And many other operators that produce\nboolean-valued results: BETWEEN, IN,\nLIKE, IS NULL, etc.\n\n38 ---\nExample: Complex Condition\n\u25a0Using Sells(bar, beer, price), find the price\nJoe's Bar charges for Bud:\nSELECT\nFROM\nprice\nSells\nWHERE\nbar = 'Joe''s Bar' AND\nbeer = 'Bud';\n\n39 ---\nPatterns\n\u25a0A condition can compare a string to a patt",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_009",
+    "chunk_index": 9,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "s Bar charges for Bud:\nSELECT\nFROM\nprice\nSells\nWHERE\nbar = 'Joe''s Bar' AND\nbeer = 'Bud';\n\n39 ---\nPatterns\n\u25a0A condition can compare a string to a pattern by:\n<Attribute> LIKE <pattern> or\n<Attribute> NOT LIKE <pattern>\n\u25a0Pattern is a quoted string with\n%\n=\n'any string'\n_\n=\n'any single character'\n\n40 ---\nExample: LIKE\n\u25a0Using Drinkers(name, addr, phone) find the drinkers\nwith exchange 555:\n\u25a0If phones may have any prefix, but must contain -555-\nthen 4 chars:\nSELECT\nFROM\nWHERE\nname\nDrinkers\nphone LIKE '%-555-____';\n\u2022\nIf you only care the exchange appears somewhere (least strict):\n'%555%';\n\u2022\nIf phones are exactly XXX-555-XXXX\n'___-555-____';\n\n41 ---\nNULL Values\n\u25a0Tuples in SQL relations can have NULL as a\nvalue for one or more components.\n\u25a0Meaning depends on context. Two\ncommon cases:\n\u25a1Missing value: e.g., we know Joe's Bar has\nsome address, but we don't know what it is.\n\u25a1Inapplicable: e.g., the value of attribute\nspouse for an unmarried person.\n\n42 ---\nComparing NULL's to Values\n\u25a0The logic o",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_010",
+    "chunk_index": 10,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "we don't know what it is.\n\u25a1Inapplicable: e.g., the value of attribute\nspouse for an unmarried person.\n\n42 ---\nComparing NULL's to Values\n\u25a0The logic of conditions in SQL is really 3-valued\nlogic: TRUE, FALSE, UNKNOWN.\n\u25a0Comparing any value (including NULL itself) with\nNULL yields UNKNOWN.\n\u25a0A tuple is in a query answer iff the WHERE clause\nis TRUE (not FALSE or UNKNOWN).\n\n43 ---\nSurprising Example\n\u25a0From the following Sells relation:\nprice\nNULL\nbar\nbeer\nJoe's Bar Bud\nSELECT bar\nFROM\nSells\nWHERE price < 2.00 OR price >= 2.00;\nUNKNOWN\nUNKNOWN\nUNKNOWN\nWhat does this query return?\n\n44 ---\nMulti-table Queries\n\u25a0Interesting queries often combine data from\nmore than one table.\n\u25a0We can address several tables in one query\nby listing them all in the FROM clause.\n\u25a0Distinguish attributes of the same name in 2\ntables by using \"<table>.<attribute>\" .\n\n45 ---\nExample: Joining Two tables\n\u25a0Using tables Emp(ename, dno) and Dept(dno,\ndname), find the department name of employee Joe.\nSELECT\nFROM\nWHERE\ndname\nE",
+    "text_length": 999
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_011",
+    "chunk_index": 11,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "--\nExample: Joining Two tables\n\u25a0Using tables Emp(ename, dno) and Dept(dno,\ndname), find the department name of employee Joe.\nSELECT\nFROM\nWHERE\ndname\nEmp,\nename\nDept\n= 'Joe' AND\nEmp.dno = Dept.dno;\n\n46 ---\nOperational Semantics\n\u25a0Imagine one tuple-variable for each\nrelation in the FROM clause.\n\u25a1 It visits or iterates through all combinations\nof rows from all tables in From clause.\n\u25a0If the tuple-variables are pointing to tuples\nthat satisfy the WHERE clause, send\nthese tuples to the SELECT clause.\n\n47 ---\nExample\nename\ndno\ndno\ndname\ntv1\ntv2\n40\nSales\nJoe\n40\nDept\nEmp\nto output\ncheck these\nare equal\ncheck\nfor Joe\n\n48 ---\nThis Query Pairs Tuples from R, S\nSELECT a\nFROM\nR, S\nWHERE\nR.b = S.b;\nDouble loop, over\nthe tuples of R and S\na b\n1 7\n3 4\nR\nb c\n7 5\n7 6\nS\nWhat is the result of this query?\n\n49 ---\nExample: Self-Join\n\u25a0From Beers(name, manf), find all pairs\nof beers by the same manufacturer.\n\u25a1\nDo not produce pairs like (Bud, Bud).\n\u25a1\nProduce pairs in alphabetic order, e.g.\n(Bud, Miller), not (M",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_012",
+    "chunk_index": 12,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "d all pairs\nof beers by the same manufacturer.\n\u25a1\nDo not produce pairs like (Bud, Bud).\n\u25a1\nProduce pairs in alphabetic order, e.g.\n(Bud, Miller), not (Miller, Bud).\nSELECT b1.name,\nFROM\nBeers b1,\nb2.name\nBeers b2\nWHERE\nb1.manf = b2.manf\nAND\nb1.name < b2.name;\n\n50 ---\nSQL Sub-query\n\n51 ---\nSub-queries\n\u25a0A parenthesized/nested SELECT-FROM-WHERE\nstatement (subquery) can be used in a number of places,\nincluding FROM and WHERE clauses.\n\u25a0Example: in place of a table in the FROM clause, we can\nuse a subquery and then query its result.\n\u25a0Use a subquery when one query provides a condition\nfor another query.\n\n52 ---\nThe IN Operator\n\u25a0<tuple> IN (<subquery>) is true if and only if the\ntuple is a member of the table produced by the\nsubquery.\n\u25a1\nOpposite: <tuple> NOT IN (<subquery>).\n\u25a0IN-expressions can appear in WHERE clauses.\n\n53 ---\nIN is a Predicate About R's Tuples\nSELECT a\nFROM R\nWHERE b IN (SELECT b FROM S);\nOne loop, over\nthe tuples of R\na b\n1 7\n3 4\nR\nb c\n7 5\n7 6\nS\nTwo 7's\nWhat does this query re",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_013",
+    "chunk_index": 13,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "ut R's Tuples\nSELECT a\nFROM R\nWHERE b IN (SELECT b FROM S);\nOne loop, over\nthe tuples of R\na b\n1 7\n3 4\nR\nb c\n7 5\n7 6\nS\nTwo 7's\nWhat does this query return?\n\n54 ---\n\u25a0Find employees who work in the Sales\ndepartment\nEmp(ename, dno) and Dept(dno, dname) relations\nSELECT ename\nFROM\nWHERE\nEmp\ndno IN\n(select dno\nfrom Dept where\ndname = 'Sales')\nExample: Subquery in WHERE\nsubquery\n\n55 ---\nSubqueries That Return One Tuple\n\u25a0If a subquery is guaranteed to produce one tuple,\nthen the subquery can be used as a value.\n\u25a0A run-time error occurs if there is no tuple or\nmore than one tuple.\n\n56 ---\nExample: Single-Tuple Subquery\n\u25a0\nUsing tables Emp(ename, dno, sal) and\nDept(dno, dname), find the name of\nemployee who gets the highest salary\nSELECT\nFROM\nename\nEmp\nWHERE\nsal >= (select max(sal)\nfrom Emp);\n\n57 ---\nThe Exists Operator\n\u25a0EXISTS(<subquery>) is true if and only if the\nsubquery result is not empty.\n\u25a0Opposite: NOT EXISTS(<subquery>).\n\n58 ---\nExample: EXISTS\nSELECT d.dname\nFROM\nWHERE\nDept d\nEXISTS (",
+    "text_length": 999
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_014",
+    "chunk_index": 14,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "if and only if the\nsubquery result is not empty.\n\u25a0Opposite: NOT EXISTS(<subquery>).\n\n58 ---\nExample: EXISTS\nSELECT d.dname\nFROM\nWHERE\nDept d\nEXISTS (\nSELECT e.ename\nFROM\nWHERE\nEmp e\ne.dno = d.dno\n);\nFrom Dept(dno, dname) and Emp(ename, dno) ,\nFind departments that have at least one employee.\n\n59 ---\nUnion, Intersection, and Difference\n\u25a0Union, intersection, and difference of\ntables are expressed as:\n\u25a1\n(<subquery>) UNION (<subquery>)\n\u25a1\n(<subquery>) INTERSECT (<subquery>)\n\u25a1\n(<subquery>) EXCEPT (<subquery>)\nAll three are set operators, so by default they remove duplicates.\n\n60 ---\nExample\nExample: From Dept(dno, dname) and Emp(ename, dno) ,\nfind departments that are either named \"Sales\" or have at\nleast one employee.\n(SELECT dno\nFROM\nWHERE\nDept\ndname = 'Sales')\nUnion\n(SELECT dno\nFROM Emp )\n\n61 ---\nExample - Sample Data\nResult:\n\n62 ---\nDISTINCT\n\u25a0From Sells(bar, beer, price), find all the\ndifferent prices charged for beers:\nSELECT\nFROM\nDISTINCT price\nSells;\n\u25a0Notice that without DISTINCT, eac",
+    "text_length": 1000
+  },
+  {
+    "document_id": "CS157A_11_12_SQL",
+    "chunk_id": "CS157A_11_12_SQL_chunk_015",
+    "chunk_index": 15,
+    "source_file": "CS157A_11_12_SQL.txt",
+    "text": "T\n\u25a0From Sells(bar, beer, price), find all the\ndifferent prices charged for beers:\nSELECT\nFROM\nDISTINCT price\nSells;\n\u25a0Notice that without DISTINCT, each\nprice would be listed as many times as\nthere were bar/beer pairs at that price.\n\n63 ---\nQuestions?\nHands-on #4 ,\nZyhw4",
+    "text_length": 270
+  }
+]

@@ -1,0 +1,707 @@
+DOCUMENT ID: CS157A_11_12_SQL
+DOCUMENT TYPE: unknown
+
+================================================================================
+DOCUMENT: CS157A_11_12_sql
+================================================================================
+1 ---
+CS 157A
+Introduction to Database
+Management Systems
+Lecturer: Tahereh Arabghalizi, PhD (She, Her)
+Department of Computer Science
+
+2 ---
+SQL Overview and SELECT
+
+3 ---
+Review: A Relation is a Table
+name
+Winterbrew
+Bud Lite
+manf
+Pete's
+Anheuser-Busch
+Beers
+Attributes
+(column
+headers)
+Tuples
+(rows)
+Relation
+name
+
+4 ---
+Review: From E/R Diagrams to
+Relations
+■Entity set → relation.
+□Attributes → attributes.
+■Relationships → relations whose attributes are only:
+□The keys of the connected entity sets.
+□Attributes of the relationship itself.
+
+5 ---
+Review: Core Relational Algebra
+■Union, intersection, and difference:
+□ Usual set operations, but both operands must
+have the same relation schema.
+■Selection: picking certain rows.
+■Projection: picking certain columns.
+■Products and Joins: compositions of
+relations.
+■Renaming of relations and attributes.
+
+6 ---
+Define Schemas - DDL
+
+7 ---
+Database Schemas in SQL
+■Structured Query Language (SQL)
+■SQL is primarily a query language, for
+getting information from a database.
+■But SQL also includes a data-definition
+component for describing database
+schemas.
+
+8 ---
+SQL Statements
+DML
+(Data Manipulation Language)
+SELECT
+INSERT
+UPDATE
+DELETE
+DDL
+(Data Definition Language)
+CREATE
+ALTER
+DROP
+DCL and Transaction Control
+GRANT
+REVOKE
+COMMIT
+ROLLBACK
+
+9 ---
+Creating (Declaring) a Relation
+■Simplest form is:
+CREATE TABLE <name> (
+<list of elements>
+);
+■To delete a relation:
+DROP TABLE <name>;
+
+10 ---
+Example: Create Table
+CREATE TABLE Sells (
+bar
+beer
+price
+CHAR(20),
+VARCHAR(20),
+REAL
+);
+
+11 ---
+Create Table (Contd.)
+■Modifying Relation schemas:
+□ALTER TABLE <name> ADD phone CHAR(16);
+□ALTER TABLE <name> DROP phone;
+■Default values:
+□Title CHAR(100) DEFAULT 'UNKNOWN'
+□ALTER TABLE <name> ADD phone CHAR(16) DEFAULT 'unlisted'
+■NULL vs NOT NULL:
+□NULL = unknown / missing / not provided(not the same as 0 or empty string).
+□
+phone CHAR(16) NULL
+□NOT NULL = every row must have a value in that column.
+□
+title CHAR(100) NOT NULL DEFAULT 'UNKNOWN'
+
+12 ---
+Declaring Keys
+■An attribute or list of attributes may be declared
+PRIMARY KEY or UNIQUE.
+■Either says that no two tuples of the relation may
+agree in all the attribute(s) on the list.
+
+13 ---
+PRIMARY KEY vs. UNIQUE
+1.
+There can be only one PRIMARY KEY for a
+relation, but several UNIQUE attributes.
+2.
+No attribute of a PRIMARY KEY can ever be NULL
+in any tuple. But attributes declared UNIQUE may
+have NULL's, and there may be several tuples with
+NULL.
+•
+A primary key is automatically NOT NULL and
+UNIQUE.
+
+14 ---
+Declaring Single-Attribute Keys
+■Place PRIMARY KEY or UNIQUE after
+the type in the declaration of the attribute.
+■Example:
+CREATE TABLE Students (
+student_id
+name
+email
+INT PRIMARY KEY,
+VARCHAR(100),
+VARCHAR(100) UNIQUE
+);
+
+15 ---
+Example: Multi-attribute Key
+■The bar and beer together are the key for Sells:
+Sells (
+CHAR(20),
+VARCHAR(20),
+REAL,
+CREATE TABLE
+bar
+beer
+price
+PRIMARY KEY (bar, beer)
+);
+
+16 ---
+Example
+Enrollment(
+enrollment_id INT PRIMARY KEY,
+student_email VARCHAR(100) UNIQUE,
+student_phone VARCHAR(20) UNIQUE,
+student_id INT NOT NULL,
+course_id INT NOT NULL,
+semester VARCHAR(20) NOT NULL,
+UNIQUE (student_id, course_id, semester)
+CREATE TABLE
+);
+
+17 ---
+SQL Query
+
+18 ---
+SQL Query
+■SQL is a very-high-level language:
+□
+Say "what to do" rather than "how to do it."
+□
+Avoid a lot of data-manipulation details needed in
+procedural languages like C++ or Java.
+■Database management system figures out "best"
+way to execute query:
+□
+Called "query optimization."
+
+19 ---
+Select-From-Where Statements
+SELECT desired attributes
+FROM
+one or more tables
+WHERE condition about tuples of the tables
+
+20 ---
+Our Running Example
+■Most of our SQL queries will be based
+on the following database schema:
+□
+Underline indicates key attributes.
+Beers(name, manf)
+Bars(name, addr, license)
+Drinkers(name, addr, phone)
+Likes(drinker, beer)
+Sells(bar, beer, price)
+
+21 ---
+Example
+■Using Beers(name, manf), what beers are
+made by Anheuser-Busch?
+SELECT
+FROM
+WHERE
+name
+Beers
+manf = 'Anheuser-Busch';
+
+22 ---
+Result of Query
+name
+Bud
+Bud Lite
+Michelob
+. . .
+The answer is a relation with a single
+attribute, name, and tuples with the name of
+each beer by Anheuser-Busch, such as Bud.
+
+23 ---
+Meaning of Single-Relation Query
+■Begin with the relation in the FROM clause.
+■Apply the selection (σC) indicated by the
+WHERE clause.
+■Apply the extended projection (πL) indicated by the
+SELECT clause.
+
+24 ---
+Operational Semantics
+name
+manf
+Bud
+Anheuser-Busch
+Include t.name
+in the result, if so
+Check if
+Anheuser-Busch
+Tuple-variable t
+loops over all
+tuples
+
+25 ---
+Your Turn!
+■Write an SQL query to retrieve the names
+and GPAs of all Computer Science (CS)
+students from the Students table.
+
+26 ---
+"*" In SELECT clauses
+■* in the SELECT clause stands for "all
+attributes of the relation(s)."
+■Example: Using Beers(name, manf):
+SELECT *
+FROM Beers
+WHERE manf = 'Anheuser-Busch';
+
+27 ---
+Result of Query:
+name
+manf
+Bud
+Bud Lite
+Michelob
+. . .
+Anheuser-Busch
+Anheuser-Busch
+Anheuser-Busch
+. . .
+Now, the result has each of the attributes
+of Beers.
+
+28 ---
+Renaming Attributes
+■If you want the result to have different
+attribute names, use "AS <new name>" to
+rename an attribute.
+■Example: Using Beers(name, manf):
+SELECT
+FROM
+WHERE
+name
+Beers
+manf
+AS beer, manf
+= 'Anheuser-Busch';
+
+29 ---
+Result of Query:
+beer
+manf
+Bud
+Bud Lite
+Michelob
+. . .
+Anheuser-Busch
+Anheuser-Busch
+Anheuser-Busch
+. . .
+
+30 ---
+Expressions in SELECT Clauses
+■Any valid expression can be included in a
+SELECT clause.
+➢
+e.g., constants, arithmetic expressions,
+string expressions, functions, etc.
+■Example: Using Sells(bar, beer, price):
+price*114 AS priceInYen
+Sells;
+FROM
+SELECT bar, beer,
+
+31 ---
+Result of Query
+bar
+beer
+priceInYen
+Joe's
+Bud
+285
+Sue's
+Miller
+342
+…
+…
+…
+
+32 ---
+Example: Constants as Expressions
+■Using Likes(drinker, beer):
+SELECT drinker,
+'likes Bud' AS whoLikesBud
+Likes
+FROM
+WHERE
+beer = 'Bud';
+Attribute value
+Attribute name
+
+33 ---
+Result of Query
+drinker
+whoLikesBud
+Sally
+Fred
+…
+likes Bud
+likes Bud
+…
+
+34 ---
+Your Turn!
+Write a query on this table that:
+• Select only students with GPA above 3.5.
+• Displays their GPA increased by 0.1 as adjusted_gpa
+• Adds a constant column with the text 'Active' as status
+
+35 ---
+Questions?
+
+36 ---
+SQL Query
+
+37 ---
+Complex Conditions in WHERE Clause
+■Boolean operators AND, OR, NOT
+■Comparisons =, <>, <, >, <=, >=
+■And many other operators that produce
+boolean-valued results: BETWEEN, IN,
+LIKE, IS NULL, etc.
+
+38 ---
+Example: Complex Condition
+■Using Sells(bar, beer, price), find the price
+Joe's Bar charges for Bud:
+SELECT
+FROM
+price
+Sells
+WHERE
+bar = 'Joe''s Bar' AND
+beer = 'Bud';
+
+39 ---
+Patterns
+■A condition can compare a string to a pattern by:
+<Attribute> LIKE <pattern> or
+<Attribute> NOT LIKE <pattern>
+■Pattern is a quoted string with
+%
+=
+'any string'
+_
+=
+'any single character'
+
+40 ---
+Example: LIKE
+■Using Drinkers(name, addr, phone) find the drinkers
+with exchange 555:
+■If phones may have any prefix, but must contain -555-
+then 4 chars:
+SELECT
+FROM
+WHERE
+name
+Drinkers
+phone LIKE '%-555-____';
+•
+If you only care the exchange appears somewhere (least strict):
+'%555%';
+•
+If phones are exactly XXX-555-XXXX
+'___-555-____';
+
+41 ---
+NULL Values
+■Tuples in SQL relations can have NULL as a
+value for one or more components.
+■Meaning depends on context. Two
+common cases:
+□Missing value: e.g., we know Joe's Bar has
+some address, but we don't know what it is.
+□Inapplicable: e.g., the value of attribute
+spouse for an unmarried person.
+
+42 ---
+Comparing NULL's to Values
+■The logic of conditions in SQL is really 3-valued
+logic: TRUE, FALSE, UNKNOWN.
+■Comparing any value (including NULL itself) with
+NULL yields UNKNOWN.
+■A tuple is in a query answer iff the WHERE clause
+is TRUE (not FALSE or UNKNOWN).
+
+43 ---
+Surprising Example
+■From the following Sells relation:
+price
+NULL
+bar
+beer
+Joe's Bar Bud
+SELECT bar
+FROM
+Sells
+WHERE price < 2.00 OR price >= 2.00;
+UNKNOWN
+UNKNOWN
+UNKNOWN
+What does this query return?
+
+44 ---
+Multi-table Queries
+■Interesting queries often combine data from
+more than one table.
+■We can address several tables in one query
+by listing them all in the FROM clause.
+■Distinguish attributes of the same name in 2
+tables by using "<table>.<attribute>" .
+
+45 ---
+Example: Joining Two tables
+■Using tables Emp(ename, dno) and Dept(dno,
+dname), find the department name of employee Joe.
+SELECT
+FROM
+WHERE
+dname
+Emp,
+ename
+Dept
+= 'Joe' AND
+Emp.dno = Dept.dno;
+
+46 ---
+Operational Semantics
+■Imagine one tuple-variable for each
+relation in the FROM clause.
+□ It visits or iterates through all combinations
+of rows from all tables in From clause.
+■If the tuple-variables are pointing to tuples
+that satisfy the WHERE clause, send
+these tuples to the SELECT clause.
+
+47 ---
+Example
+ename
+dno
+dno
+dname
+tv1
+tv2
+40
+Sales
+Joe
+40
+Dept
+Emp
+to output
+check these
+are equal
+check
+for Joe
+
+48 ---
+This Query Pairs Tuples from R, S
+SELECT a
+FROM
+R, S
+WHERE
+R.b = S.b;
+Double loop, over
+the tuples of R and S
+a b
+1 7
+3 4
+R
+b c
+7 5
+7 6
+S
+What is the result of this query?
+
+49 ---
+Example: Self-Join
+■From Beers(name, manf), find all pairs
+of beers by the same manufacturer.
+□
+Do not produce pairs like (Bud, Bud).
+□
+Produce pairs in alphabetic order, e.g.
+(Bud, Miller), not (Miller, Bud).
+SELECT b1.name,
+FROM
+Beers b1,
+b2.name
+Beers b2
+WHERE
+b1.manf = b2.manf
+AND
+b1.name < b2.name;
+
+50 ---
+SQL Sub-query
+
+51 ---
+Sub-queries
+■A parenthesized/nested SELECT-FROM-WHERE
+statement (subquery) can be used in a number of places,
+including FROM and WHERE clauses.
+■Example: in place of a table in the FROM clause, we can
+use a subquery and then query its result.
+■Use a subquery when one query provides a condition
+for another query.
+
+52 ---
+The IN Operator
+■<tuple> IN (<subquery>) is true if and only if the
+tuple is a member of the table produced by the
+subquery.
+□
+Opposite: <tuple> NOT IN (<subquery>).
+■IN-expressions can appear in WHERE clauses.
+
+53 ---
+IN is a Predicate About R's Tuples
+SELECT a
+FROM R
+WHERE b IN (SELECT b FROM S);
+One loop, over
+the tuples of R
+a b
+1 7
+3 4
+R
+b c
+7 5
+7 6
+S
+Two 7's
+What does this query return?
+
+54 ---
+■Find employees who work in the Sales
+department
+Emp(ename, dno) and Dept(dno, dname) relations
+SELECT ename
+FROM
+WHERE
+Emp
+dno IN
+(select dno
+from Dept where
+dname = 'Sales')
+Example: Subquery in WHERE
+subquery
+
+55 ---
+Subqueries That Return One Tuple
+■If a subquery is guaranteed to produce one tuple,
+then the subquery can be used as a value.
+■A run-time error occurs if there is no tuple or
+more than one tuple.
+
+56 ---
+Example: Single-Tuple Subquery
+■
+Using tables Emp(ename, dno, sal) and
+Dept(dno, dname), find the name of
+employee who gets the highest salary
+SELECT
+FROM
+ename
+Emp
+WHERE
+sal >= (select max(sal)
+from Emp);
+
+57 ---
+The Exists Operator
+■EXISTS(<subquery>) is true if and only if the
+subquery result is not empty.
+■Opposite: NOT EXISTS(<subquery>).
+
+58 ---
+Example: EXISTS
+SELECT d.dname
+FROM
+WHERE
+Dept d
+EXISTS (
+SELECT e.ename
+FROM
+WHERE
+Emp e
+e.dno = d.dno
+);
+From Dept(dno, dname) and Emp(ename, dno) ,
+Find departments that have at least one employee.
+
+59 ---
+Union, Intersection, and Difference
+■Union, intersection, and difference of
+tables are expressed as:
+□
+(<subquery>) UNION (<subquery>)
+□
+(<subquery>) INTERSECT (<subquery>)
+□
+(<subquery>) EXCEPT (<subquery>)
+All three are set operators, so by default they remove duplicates.
+
+60 ---
+Example
+Example: From Dept(dno, dname) and Emp(ename, dno) ,
+find departments that are either named "Sales" or have at
+least one employee.
+(SELECT dno
+FROM
+WHERE
+Dept
+dname = 'Sales')
+Union
+(SELECT dno
+FROM Emp )
+
+61 ---
+Example - Sample Data
+Result:
+
+62 ---
+DISTINCT
+■From Sells(bar, beer, price), find all the
+different prices charged for beers:
+SELECT
+FROM
+DISTINCT price
+Sells;
+■Notice that without DISTINCT, each
+price would be listed as many times as
+there were bar/beer pairs at that price.
+
+63 ---
+Questions?
+Hands-on #4 ,
+Zyhw4

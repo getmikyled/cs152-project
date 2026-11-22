@@ -1,13 +1,13 @@
 [
   {
-    "document_id": "CLM2348023",
+    "document_id": "CS157A_11_12_SQL",
     "document_type": "slides",
-    "course_code": "CS 157A",
+    "course_code": "CS157A",
     "course_title": "Introduction to Database Management Systems",
-    "lecture_title": "Introduction to Databases",
+    "lecture_title": "SQL Overview and SELECT",
     "instructor": "Tahereh Arabghalizi, PhD (She, Her)",
-    "topics": "Web applications and online shopping, Product searches on Amazon and eBay, Web search engines such as Google, Data mining and analytics, Scientific and medical databases, Social media platforms",
-    "key_points": "A DBMS is software designed to store, manage, and retrieve data efficiently. It ensures data integrity, security, and efficient access. Advantages of DBMS: Data Independence, Data Integrity and Security, Concurrent Access, and Transaction Management"
+    "topics": "SQL Overview, SELECT, Relations, Core Relational Algebra, Database Schemas, SQL Statements, Creating Relations, Declaring Keys, PRIMARY KEY vs. UNIQUE, Declaring Single-Attribute Keys, Multi-attribute Key, SQL Query, Renaming Attributes, Expressions in SELECT Clauses, Complex Conditions in WHERE Clause, LIKE, NULL Values, Comparing NULL's to Values, Multi-table Queries, Joining Two tables, Operational Semantics, Pairs Tuples from R, S, Self-Join, SQL Sub-query, Sub-queries, The IN Operator, EXISTS Operator, Union, Intersection, and Difference, DISTINCT",
+    "key_points": "SQL is a very-high-level language: Say 'what to do' rather than 'how to do it.' Database management system figures out 'best' way to execute query. SQL is primarily a query language, for getting information from a database. SQL also includes a data-definition component for describing database schemas."
   },
   {
     "document_id": "CS160_L11",

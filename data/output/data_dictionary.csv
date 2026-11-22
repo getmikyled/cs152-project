@@ -1,9 +1,9 @@
 column_name,data_type,required,description,example
-document_id,str,False,Id derived from the lecture file name,CLM2348023
+document_id,str,False,Id derived from the lecture file name,CS157A_11_12_SQL
 document_type,str,False,"slides, notes, or mixed",slides
-course_code,str,False,Course code such as CS157A,CS 157A
+course_code,str,False,Course code such as CS157A,CS157A
 course_title,str,False,Name of the course,Introduction to Database Management Systems
-lecture_title,str,True,Title of the lecture,Introduction to Databases
+lecture_title,str,True,Title of the lecture,SQL Overview and SELECT
 instructor,str,False,Instructor named in the document,"Tahereh Arabghalizi, PhD (She, Her)"
-topics,str,True,Comma-separated topics covered in the slides or notes,"Web applications and online shopping, Product searches on Amazon and eBay, Web search engines such as Google, Data mining and analytics, Scientific and medical databases, Social media platforms"
-key_points,str,False,Short summary of the main points a student should remember,"A DBMS is software designed to store, manage, and retrieve data efficiently. It ensures data integrity, security, and efficient access. Advantages of DBMS: Data Independence, Data Integrity and Security, Concurrent Access, and Transaction Management"
+topics,str,True,Comma-separated topics covered in the slides or notes,"SQL Overview, SELECT, Relations, Core Relational Algebra, Database Schemas, SQL Statements, Creating Relations, Declaring Keys, PRIMARY KEY vs. UNIQUE, Declaring Single-Attribute Keys, Multi-attribute Key, SQL Query, Renaming Attributes, Expressions in SELECT Clauses, Complex Conditions in WHERE Clause, LIKE, NULL Values, Comparing NULL's to Values, Multi-table Queries, Joining Two tables, Operational Semantics, Pairs Tuples from R, S, Self-Join, SQL Sub-query, Sub-queries, The IN Operator, EXISTS Operator, Union, Intersection, and Difference, DISTINCT"
+key_points,str,False,Short summary of the main points a student should remember,"SQL is a very-high-level language: Say 'what to do' rather than 'how to do it.' Database management system figures out 'best' way to execute query. SQL is primarily a query language, for getting information from a database. SQL also includes a data-definition component for describing database schemas."
